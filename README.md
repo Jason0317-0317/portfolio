@@ -14,3 +14,33 @@ Power BI｜DAX｜Power Query｜Python
 - 以 pandas 獨立重算量值並附對帳表，資料與報表欄位有自動測試
 
 [專案說明](manufacturing-dashboard/README.md)｜[量值公式](manufacturing-dashboard/docs/measures.md)｜[對帳表](manufacturing-dashboard/docs/validation.md)
+
+### 報表畫面
+
+點圖可放大。圖片是依報表定義檔與資料繪製的預覽圖，與 Power BI Desktop 的顯示會略有差異。
+
+<table>
+<tr>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/part_history.png"><img src="manufacturing-dashboard/docs/images/part_history.png" alt="零件歷史資料"></a><br>零件歷史資料</td>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/bike_daily.png"><img src="manufacturing-dashboard/docs/images/bike_daily.png" alt="成車生產日報表"></a><br>成車生產日報表</td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/bike_history.png"><img src="manufacturing-dashboard/docs/images/bike_history.png" alt="成車歷史資料"></a><br>成車歷史資料</td>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/assembly.png"><img src="manufacturing-dashboard/docs/images/assembly.png" alt="組裝日報表"></a><br>組裝日報表</td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/forming.png"><img src="manufacturing-dashboard/docs/images/forming.png" alt="成形焊接日報表"></a><br>成形焊接日報表</td>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/finishing.png"><img src="manufacturing-dashboard/docs/images/finishing.png" alt="表面處理日報表"></a><br>表面處理日報表</td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/wip.png"><img src="manufacturing-dashboard/docs/images/wip.png" alt="在製工單彙總表"></a><br>在製工單彙總表</td>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/late.png"><img src="manufacturing-dashboard/docs/images/late.png" alt="延遲工單統計"></a><br>延遲工單統計</td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/late_detail.png"><img src="manufacturing-dashboard/docs/images/late_detail.png" alt="延遲工單明細"></a><br>延遲工單明細</td>
+<td width="50%" align="center"><a href="manufacturing-dashboard/docs/images/scrap.png"><img src="manufacturing-dashboard/docs/images/scrap.png" alt="報廢工單統計"></a><br>報廢工單統計</td>
+</tr>
+<tr>
+<td colspan="2" align="center"><a href="manufacturing-dashboard/docs/images/released.png"><img src="manufacturing-dashboard/docs/images/released.png" alt="投產工單彙總表"></a><br>投產工單彙總表</td>
+</tr>
+</table>
