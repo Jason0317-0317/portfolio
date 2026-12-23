@@ -57,7 +57,7 @@ class Ctx:
 div = lambda a, b: a / b if b else None
 W = lambda c, dates="ctx", col="完工日": c.rows("工單", col, dates)
 O = lambda c, dates="ctx": c.rows("工序", "實際完工日", dates)
-MONTH, LAST_YEAR = (M0, AS_OF), (M0 - YEAR, (M0 - YEAR) + pd.offsets.MonthEnd(0))
+MONTH = (M0, AS_OF)
 PREV = (M0 - pd.DateOffset(months=1), M0 - pd.Timedelta(days=1))
 
 
@@ -88,13 +88,12 @@ def target(c):
     return W(c, (M0 - YEAR, M0 - pd.Timedelta(days=1)))["入庫數量"].sum() / 12 * (1 + GROWTH)
 
 
-def to_date(c, fn):
-    """月內累積：起點晚於基準日時回傳空白。"""
-    lo, hi = c.span()
-    return fn(min(hi, AS_OF)) if lo <= AS_OF else None
+def cum(c, column):
+    """月初累積到所選日期；基準日之後維持在最新累積值。"""
+    return W(c, (M0, min(c.span()[1], AS_OF)))[column].sum()
 
 
-cum = lambda c: to_date(c, lambda x: W(c, (M0, x))["入庫數量"].sum())
+HEADINGS = {"生產目標": "生產總目標(件)", "完工數量": "完工數量(件)", "入庫量": "入庫量(件)", "報廢率": "成品累計報廢率", "時間進度": "累積使用天數比"}
 MEASURES = {
     "入庫量": lambda c: W(c)["入庫數量"].sum(), "投入數量": lambda c: W(c)["訂單數量"].sum(), "報廢量": lambda c: W(c)["報廢數量"].sum(),
     "工單數": lambda c: len(W(c)), "報廢率": lambda c: scrap(W(c)), "準時完工率": lambda c: rate(W(c)),
@@ -106,19 +105,19 @@ MEASURES = {
     "未逾期在製工單數": lambda c: len(due(c, AS_OF)), "未逾期在製數量": lambda c: due(c, AS_OF)["訂單數量"].sum(),
     "七日內到期工單數": lambda c: len(due(c, AS_OF, AS_OF + 7 * DAY)), "七日後到期工單數": lambda c: len(due(c, AS_OF + 8 * DAY)),
     "本月完工數量": lambda c: W(c, MONTH)["訂單數量"].sum(), "報廢工單數": lambda c: (W(c)["報廢數量"] > 0).sum(),
-    "與目標差異": lambda c: to_date(c, lambda x: W(c, (M0, x))["入庫數量"].sum() - target(c) * x.day / M1.day),
     "本月入庫量": lambda c: W(c, MONTH)["入庫數量"].sum(), "本月入庫目標": target,
     "本月目標達成率": lambda c: div(W(c, MONTH)["入庫數量"].sum(), target(c)), "本月報廢率": lambda c: scrap(W(c, MONTH)),
-    "本月時間進度": lambda c: AS_OF.day / M1.day, "本月累積入庫": cum, "累積達成率": lambda c: None if cum(c) is None else div(cum(c), target(c)),
-    "累積目標": lambda c: target(c) * c.span()[1].day / M1.day,
-    "累積時間進度": lambda c: to_date(c, lambda x: x.day / M1.day),
-    "去年同期累積進度": lambda c: to_date(c, lambda x: div(W(c, (M0 - YEAR, x - YEAR))["入庫數量"].sum(), W(c, LAST_YEAR)["入庫數量"].sum())),
+    "本月時間進度": lambda c: AS_OF.day / M1.day, "本月累積入庫": lambda c: cum(c, "入庫數量"),
+    "本月累積完工": lambda c: cum(c, "訂單數量"), "入庫與完工差異": lambda c: cum(c, "入庫數量") - cum(c, "訂單數量"),
+    "累積完工達成率": lambda c: div(cum(c, "訂單數量"), target(c)), "累積入庫達成率": lambda c: div(cum(c, "入庫數量"), target(c)),
+    "累積時間進度": lambda c: c.span()[1].day / c.span()[1].days_in_month,
     "加工成本": lambda c: O(c)["加工成本"].sum(),
     "工時": lambda c: O(c)["工時"].sum(), "工序數": lambda c: len(O(c)), "工序準時率": lambda c: rate(O(c)),
     "本月工時": lambda c: O(c, MONTH)["工時"].sum(), "上月工時": lambda c: O(c, PREV)["工時"].sum(),
     "本月工序數": lambda c: len(O(c, MONTH)), "本月工序準時率": lambda c: rate(O(c, MONTH)),
-    "基準日": lambda c: f"{AS_OF:%Y/%m/%d}", "資料基準標題": lambda c: f"資料基準日：{AS_OF:%Y/%m/%d}",
+    "基準日": lambda c: f"{AS_OF:%Y/%m/%d}", "資料基準標題": lambda c: f"資料最新日：{AS_OF:%Y/%m/%d}",
 }
+MEASURES |= {f"標題 {k}": lambda c, v=v: f"{AS_OF.month}月{v}" for k, v in HEADINGS.items()}
 
 
 def evaluate(name, ctx=Ctx()):

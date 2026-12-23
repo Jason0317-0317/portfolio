@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "bike_daily_05_lineChart",
   "position": {
-    "x": 544.1,
-    "y": 154.8,
+    "x": 545.2,
+    "y": 156.0,
     "z": 6000,
     "height": 308.3,
     "width": 728.6,
@@ -42,11 +42,27 @@
                       "Entity": "工單"
                     }
                   },
+                  "Property": "本月累積完工"
+                }
+              },
+              "queryRef": "工單.本月累積完工",
+              "nativeQueryRef": "完工數量",
+              "displayName": "完工數量"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "工單"
+                    }
+                  },
                   "Property": "本月累積入庫"
                 }
               },
               "queryRef": "工單.本月累積入庫",
-              "nativeQueryRef": "本月累積入庫"
+              "nativeQueryRef": "入庫量",
+              "displayName": "入庫量"
             },
             {
               "field": {
@@ -56,25 +72,11 @@
                       "Entity": "工單"
                     }
                   },
-                  "Property": "累積目標"
+                  "Property": "入庫與完工差異"
                 }
               },
-              "queryRef": "工單.累積目標",
-              "nativeQueryRef": "累積目標"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "工單"
-                    }
-                  },
-                  "Property": "與目標差異"
-                }
-              },
-              "queryRef": "工單.與目標差異",
-              "nativeQueryRef": "與目標差異"
+              "queryRef": "工單.入庫與完工差異",
+              "nativeQueryRef": "入庫與完工差異"
             }
           ]
         }
@@ -170,7 +172,7 @@
             "labelPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "'Under'"
+                  "Value": "'Above'"
                 }
               }
             }
@@ -184,13 +186,13 @@
             "labelPosition": {
               "expr": {
                 "Literal": {
-                  "Value": "'Auto'"
+                  "Value": "'Under'"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "工單.與目標差異"
+            "metadata": "工單.本月累積完工"
           }
         }
       ],
@@ -214,7 +216,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1D"
                 }
               }
             },
@@ -222,6 +224,27 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "logAxisScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "10000D"
                 }
               }
             }
@@ -330,7 +353,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'本月每週入庫量累積'"
+                  "Value": "'本月每週生產量累積'"
                 }
               }
             },

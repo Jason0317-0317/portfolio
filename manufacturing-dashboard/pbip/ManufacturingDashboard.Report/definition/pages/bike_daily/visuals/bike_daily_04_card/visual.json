@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "bike_daily_04_card",
   "position": {
-    "x": 11.0,
-    "y": 59.7,
+    "x": 8.3,
+    "y": 59.5,
     "z": 5000,
-    "height": 86.4,
-    "width": 197.2,
+    "height": 86.9,
+    "width": 202.4,
     "tabOrder": 5000
   },
   "visual": {
@@ -60,6 +60,13 @@
                       "Percent": 0
                     }
                   }
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
                 }
               }
             }
@@ -126,8 +133,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'本月生產目標(件)'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "工單"
+                    }
+                  },
+                  "Property": "標題 生產目標"
                 }
               }
             }

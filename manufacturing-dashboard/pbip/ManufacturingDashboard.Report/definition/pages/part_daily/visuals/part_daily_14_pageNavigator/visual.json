@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "part_daily_14_pageNavigator",
   "position": {
-    "x": 16,
-    "y": 16,
+    "x": 11.9,
+    "y": 10.7,
     "z": 15000,
-    "height": 32,
-    "width": 96,
+    "height": 38.1,
+    "width": 113.1,
     "tabOrder": 15000
   },
   "visual": {
@@ -24,7 +24,7 @@
             }
           },
           "selector": {
-            "id": "bike_daily"
+            "id": "part_daily"
           }
         },
         {
@@ -49,7 +49,7 @@
             }
           },
           "selector": {
-            "id": "bike_history"
+            "id": "bike_daily"
           }
         },
         {
@@ -63,7 +63,7 @@
             }
           },
           "selector": {
-            "id": "part_daily"
+            "id": "bike_history"
           }
         },
         {

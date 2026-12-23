@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "bike_history_05_card",
   "position": {
-    "x": 214.2,
+    "x": 440.3,
     "y": 59.5,
     "z": 6000,
     "height": 88.1,
-    "width": 220.2,
+    "width": 197.6,
     "tabOrder": 6000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "工單"
                     }
                   },
-                  "Property": "投入數量"
+                  "Property": "入庫量"
                 }
               },
-              "queryRef": "工單.投入數量",
-              "nativeQueryRef": "投入數量"
+              "queryRef": "工單.入庫量",
+              "nativeQueryRef": "入庫量"
             }
           ]
         }
@@ -91,13 +91,6 @@
                 }
               }
             },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'完工數量(件)'"
-                }
-              }
-            },
             "alignment": {
               "expr": {
                 "Literal": {
@@ -128,6 +121,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'入庫量(件)'"
                 }
               }
             }

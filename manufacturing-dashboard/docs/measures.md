@@ -15,7 +15,7 @@ MAX('報表參數'[基準日])
 ### 資料基準標題
 
 ```dax
-"資料基準日：" & FORMAT([基準日], "yyyy/mm/dd")
+"資料最新日：" & FORMAT([基準日], "yyyy/mm/dd")
 ```
 
 ### 工單數
@@ -213,37 +213,53 @@ RETURN
     )
 ```
 
-### 本月累積入庫
+### 本月累積完工
 
-基準日之後回傳空白，折線不會往後延伸。
+月初累積到所選日期；基準日之後維持在最新累積值。
 
 ```dax
 VAR AsOf = [基準日]
-VAR FirstDay = MIN('日期'[日期])
 VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
 RETURN
-    IF(
-        FirstDay <= AsOf,
-        CALCULATE(
-            [入庫量],
-            REMOVEFILTERS('日期'),
-            '日期'[日期] > EOMONTH(AsOf, -1),
-            '日期'[日期] <= LastDay
-        )
+    CALCULATE(
+        [投入數量],
+        REMOVEFILTERS('日期'),
+        '日期'[日期] > EOMONTH(AsOf, -1),
+        '日期'[日期] <= LastDay
     )
 ```
 
-### 累積目標
+### 本月累積入庫
 
-目標依天數平均分攤。
+月初累積到所選日期；基準日之後維持在最新累積值。
 
 ```dax
-VAR LastDay = MAX('日期'[日期])
+VAR AsOf = [基準日]
+VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
 RETURN
-    [本月入庫目標] * DIVIDE(DAY(LastDay), DAY(EOMONTH(LastDay, 0)))
+    CALCULATE(
+        [入庫量],
+        REMOVEFILTERS('日期'),
+        '日期'[日期] > EOMONTH(AsOf, -1),
+        '日期'[日期] <= LastDay
+    )
 ```
 
-### 累積達成率
+### 入庫與完工差異
+
+差異即為報廢數量。
+
+```dax
+[本月累積入庫] - [本月累積完工]
+```
+
+### 累積完工達成率
+
+```dax
+DIVIDE([本月累積完工], [本月入庫目標])
+```
+
+### 累積入庫達成率
 
 ```dax
 DIVIDE([本月累積入庫], [本月入庫目標])
@@ -251,58 +267,42 @@ DIVIDE([本月累積入庫], [本月入庫目標])
 
 ### 累積時間進度
 
+所選日期占整個月的天數比例。
+
 ```dax
-VAR AsOf = [基準日]
-VAR FirstDay = MIN('日期'[日期])
-VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
+VAR LastDay = MAX('日期'[日期])
 RETURN
-    IF(
-        FirstDay <= AsOf,
-        DIVIDE(DAY(LastDay), DAY(EOMONTH(AsOf, 0)))
-    )
+    DIVIDE(DAY(LastDay), DAY(EOMONTH(LastDay, 0)))
 ```
 
-### 去年同期累積進度
-
-去年同月到同一天為止，已完成當月入庫量的比例。
+### 標題 生產目標
 
 ```dax
-VAR AsOf = [基準日]
-VAR FirstDay = MIN('日期'[日期])
-VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
-RETURN
-    IF(
-        FirstDay <= AsOf,
-        DIVIDE(
-            CALCULATE(
-                [入庫量],
-                REMOVEFILTERS('日期'),
-                '日期'[日期] > EOMONTH(AsOf, -13),
-                '日期'[日期] <= EDATE(LastDay, -12)
-            ),
-            CALCULATE(
-                [入庫量],
-                REMOVEFILTERS('日期'),
-                '日期'[日期] > EOMONTH(AsOf, -13),
-                '日期'[日期] <= EOMONTH(AsOf, -12)
-            )
-        )
-    )
+FORMAT(MONTH([基準日]), "0") & "月生產總目標(件)"
 ```
 
-### 與目標差異
-
-累積入庫量減去同一天應達到的目標。
+### 標題 完工數量
 
 ```dax
-VAR AsOf = [基準日]
-VAR FirstDay = MIN('日期'[日期])
-VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
-RETURN
-    IF(
-        FirstDay <= AsOf,
-        [本月累積入庫] - [本月入庫目標] * [累積時間進度]
-    )
+FORMAT(MONTH([基準日]), "0") & "月完工數量(件)"
+```
+
+### 標題 入庫量
+
+```dax
+FORMAT(MONTH([基準日]), "0") & "月入庫量(件)"
+```
+
+### 標題 報廢率
+
+```dax
+FORMAT(MONTH([基準日]), "0") & "月成品累計報廢率"
+```
+
+### 標題 時間進度
+
+```dax
+FORMAT(MONTH([基準日]), "0") & "月累積使用天數比"
 ```
 
 ### 報廢量

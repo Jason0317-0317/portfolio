@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "part_daily_06_card",
   "position": {
-    "x": 216.7,
+    "x": 214.2,
     "y": 59.5,
     "z": 7000,
     "height": 88.1,
@@ -126,8 +126,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'本月完工數量(件)'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "工單"
+                    }
+                  },
+                  "Property": "標題 完工數量"
                 }
               }
             }

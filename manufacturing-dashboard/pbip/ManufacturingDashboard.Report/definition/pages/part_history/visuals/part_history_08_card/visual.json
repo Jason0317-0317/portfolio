@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "part_history_08_card",
   "position": {
-    "x": 1061.6,
-    "y": 59.7,
+    "x": 853.3,
+    "y": 59.5,
     "z": 9000,
-    "height": 87.7,
-    "width": 205.7,
+    "height": 88.1,
+    "width": 204.7,
     "tabOrder": 9000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "工單"
                     }
                   },
-                  "Property": "平均延遲天數"
+                  "Property": "準時完工率"
                 }
               },
-              "queryRef": "工單.平均延遲天數",
-              "nativeQueryRef": "平均延遲天數"
+              "queryRef": "工單.準時完工率",
+              "nativeQueryRef": "準時完工率"
             }
           ]
         }
@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'平均延遲天數'"
+                  "Value": "'準時完工率'"
                 }
               }
             },

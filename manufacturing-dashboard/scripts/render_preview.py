@@ -67,7 +67,9 @@ def field(p):
     return p["field"][kind]["Property"], p.get("displayName") or p["field"][kind]["Property"], kind
 
 
-def fmt(name, v, short=False):
+def fmt(name, v, short=False, pattern=None):
+    if pattern and isinstance(v, pd.Timestamp):
+        return f"{v.month}月{v.day}日"
     if v is None:
         return ""
     if isinstance(v, str):
@@ -75,10 +77,10 @@ def fmt(name, v, short=False):
     if isinstance(v, pd.Timestamp):
         return f"{v:%Y/%m/%d}"
     if name.endswith(("率", "進度")):
-        return f"{v:.2%}" if "報廢率" in name else f"{v:.1%}"
+        return f"{v:.2%}"
     if name == "平均延遲天數":
         return f"{v:.1f}"
-    return f"{v / 1000:.0f}K" if short and abs(v) >= 10000 else f"{v}" if name.endswith("ID") else f"{v:,.0f}"
+    return f"{v / 1000:,.0f} 千" if short and abs(v) >= 10000 else f"{v}" if name.endswith("ID") else f"{v:,.0f}"
 
 
 class Query:
@@ -150,7 +152,7 @@ def chart_data(v, q):
         series = [(d, n, [q.get(n, k) for k in keys]) for n, d, _ in ys]
     # 沒有資料列的類別與數列，Power BI 不會顯示
     keep = [i for i in range(len(keys)) if any(xs[i] is not None and (xs[i] != 0 or n.endswith("率")) for _, n, xs in series)]
-    series = [s for s in series if any(x is not None for x in s[2]) and (any(s[2]) or s[1].endswith("率"))]
+    series = [s for s in series if any(x is not None for x in s[2]) and (any(s[2]) or s[1].endswith(("率", "差異")))]
     sort = v["query"].get("sortDefinition", {}).get("sort", [{}])[0]
     if "Measure" in sort.get("field", {}):
         keep.sort(key=lambda i: -(series[0][2][i] or 0))
@@ -165,6 +167,9 @@ def draw_chart(v, w, h, q):
     cs, vs, gs = lit(cax, "fontSize", 9) * PX, lit(vax, "fontSize", 9) * PX, lit(leg, "fontSize", 9) * PX
     fill = color(props(ob, "dataPoint").get("fill"))
     hue = lambda i: fill if fill and len(series) == 1 else THEME[i]
+    log, full = lit(vax, "logAxisScale", False), lit(lab, "labelDisplayUnits", 0) == 1
+    refs = [p["queryRef"] for p in v["query"]["queryState"]["Y"]["projections"]]
+    under = {e["selector"]["metadata"] for e in ob.get("labels", []) if "metadata" in e.get("selector", {}) and lit(e["properties"], "labelPosition") == "Under"}
     marker = props(ob, "lineStyles")
     shape, ms = lit(marker, "markerShape", "circle"), lit(marker, "markerSize", 5)
     out, y0, placed = [], 4, []
@@ -172,7 +177,8 @@ def draw_chart(v, w, h, q):
         widths = [len(s[0]) * gs * (1 if any(ord(c) > 255 for c in s[0]) else .6) + gs * 2.2 for s in series]
         x = w / 2 - sum(widths) / 2
         for i, (s, *_) in enumerate(series):
-            out.append(f'<circle cx="{x + 5}" cy="{y0 + gs * .55}" r="{gs * .38}" fill="{hue(i)}"/>' + text(x + gs, y0 + gs, s, "start", gs))
+            out.append((f'<rect x="{x}" y="{y0 + gs * .15}" width="{gs * .8}" height="{gs * .8}" fill="{hue(i)}"/>' if shape == "square" and marker
+                        else f'<circle cx="{x + 5}" cy="{y0 + gs * .55}" r="{gs * .38}" fill="{hue(i)}"/>') + text(x + gs, y0 + gs, s, "start", gs))
             x += widths[i]
         y0 += gs * 1.6
     vals = [x for *_, xs in series for x in xs if x is not None] or [0, 1]
@@ -197,10 +203,14 @@ def draw_chart(v, w, h, q):
     two = kind == "areaChart" or max(map(len, names)) > 5 and "報廢原因" in dict(keys[0])
     left, right, bottom = (46 if ax else 10), w - 12, h - cs * (2.7 if two else 1.7)
     py = lambda t: bottom - (bottom - y0 - 4) * (t - ts[0]) / (ts[-1] - ts[0])
+    if log:  # 對數刻度：小於起點（含負值）的點畫在軸底
+        lo, hi = lit(vax, "start"), lit(vax, "end")
+        ts = [10 ** k for k in range(math.ceil(math.log10(lo)), math.floor(math.log10(hi)) + 1) if lo < 10 ** k < hi]
+        py = lambda t: bottom - (bottom - y0 - 14) * math.log(max(t, lo) / lo) / math.log(hi / lo)
     for t in ts:
         if ax:
             out.append(f'<line x1="{left}" x2="{right}" y1="{py(t):.1f}" y2="{py(t):.1f}" stroke="{GRID}" stroke-dasharray="1 4" stroke-width="1.4"/>')
-            out.append(text(left - 5, py(t) + vs * .35, (f"{t:.1%}" if ts[-1] < .05 else f"{t:.0%}") if name.endswith(("率", "進度")) else fmt("", t, True), "end", vs))
+            out.append(text(left - 5, py(t) + vs * .35, (f"{t:.1%}" if ts[-1] < .05 else f"{t:.0%}") if name.endswith(("率", "進度")) else f"{t / 1000:,.0f} 千" if log and lit(vax, "labelDisplayUnits") == 1000 else fmt("", t, not log), "end", vs))
     band = (right - left) / len(keys)
     px = lambda i: left + band * (i + .5)
     every = 1 if two else max(1, math.ceil(max(map(len, names)) * cs * .62 / band))
@@ -232,8 +242,8 @@ def draw_chart(v, w, h, q):
                 r = ms * .8
                 turn = f' transform="rotate(45 {x:.1f} {y:.1f})"' if shape == "diamond" else ""
                 out.append(f'<rect x="{x - r:.1f}" y="{y - r:.1f}" width="{2 * r}" height="{2 * r}" fill="{hue(k)}"{turn}/>')
-            s = fmt(mn, val, True)
-            for ly in (max(y - 7, y0 + ls * .4), y + ls * 1.25) if show else ():
+            s, spots = fmt(mn, val, not full), (max(y - 7, y0 + ls * .4), y + ls * 1.6)
+            for ly in (spots[::-1] if len(refs) == len(series) and refs[k] in under else spots) if show else ():
                 half = len(s) * ls * .3
                 if all(abs(x - a) > half + b or abs(ly - c) > ls for a, b, c in placed) and ly < bottom:
                     placed.append((x, half, ly))
@@ -267,12 +277,12 @@ def draw_gauge(v, w, h, q):
     t, base = r * .3, h - (20 if ends else 6)
     k = r - t / 2
     path, arc = f"M{w / 2 - k:.1f},{base}a{k:.1f},{k:.1f} 0 0 1 {2 * k:.1f},0", math.pi * k
-    out = [f'<path d="{path}" fill="none" stroke="#e6e6e6" stroke-width="{t:.1f}"/>',
+    out = [f'<path d="{path}" fill="none" stroke="#f3f2f1" stroke-width="{t:.1f}"/>',
            f'<path d="{path}" fill="none" stroke="{color(props(ob, "dataPoint").get("fill"), THEME[0])}" stroke-width="{t:.1f}" stroke-dasharray="{arc * min(val or 0, 1):.1f} {arc * 2:.1f}"/>',
-           text(w / 2, base - 4, fmt(n, val), size=min(r * .42, 40), fill=INK)]
+           text(w / 2, base - 4, fmt(n, val), size=min(r * .38, 40), fill="#605E5C", weight=300).replace("<text", '<text class="din"')]
     if ends:
         c, s = color(lp.get("color"), "#605E5C"), lit(lp, "fontSize", 9) * PX
-        out += [text(w / 2 - k, base + s * 1.1, "0.0%", size=s, fill=c), text(w / 2 + k, base + s * 1.1, "100.0%", size=s, fill=c)]
+        out += [text(w / 2 - k, base + s * 1.1, "0.00%", size=s, fill=c), text(w / 2 + k, base + s * 1.1, "100.00%", size=s, fill=c)]
     return svg(w, h, out)
 
 
@@ -292,22 +302,30 @@ def cell_style(ob, ref):
     return ""
 
 
+def col_widths(cols, rows, forms):
+    """依標題與內容長度分配欄寬（百分比）。"""
+    size = lambda s: sum(1.75 if ord(c) > 255 else 1 for c in s) + 1.5
+    need = [max([size(d)] + [size(fmt(n, r.get(n), pattern=forms[n])) for r in rows]) for n, d, _ in cols]
+    return [round(100 * x / sum(need), 2) for x in need]
+
+
 def draw_table(v, h, q):
     ob, ps = v.get("objects", {}), v["query"]["queryState"]["Values"]["projections"]
     cols, styles = [field(p) for p in ps], [cell_style(ob, p["queryRef"]) for p in ps]
     row = lit(props(ob, "values"), "fontSize", 10) * PX * 1.35 + 2 * lit(props(ob, "grid"), "rowPadding", 3)
+    forms = {f[0]: p.get("format") for f, p in zip(cols, ps)}
     room, measures = int(h / row) - 1, [n for n, _, k in cols if k == "Measure"]
     if measures:
         keys = [n for n, _, k in cols if k == "Column"]
         frame = DATES.loc[q.mask, keys].drop_duplicates().sort_values(keys[0], ascending=False)
-        rows = []
+        rows, room = [], room + 2
         for rec in frame.to_dict("records"):
             got = {n: q.get(n, tuple(rec.items())) for n in measures}
             if any(got.values()):
                 rows.append({**rec, **got})
             if len(rows) >= room:
                 break
-        total = {n: q.get(n) for n in measures} if len(rows) < room and lit(props(ob, "total"), "totals", True) else None
+        total = {n: q.get(n) for n in measures} if lit(props(ob, "total"), "totals", True) else None
     else:
         f = WO[WO["完工日"].isin(DATES.loc[q.mask, "日期"])]
         for c, vals in q.allowed.items():
@@ -322,13 +340,20 @@ def draw_table(v, h, q):
             x = rec.get(n, "")
             red = "color:#f00;" if "報廢率" in n and isinstance(x, float) and x > .005 else ""
             num = "" if st or k == "Column" and isinstance(x, (str, pd.Timestamp)) else "text-align:right;"
-            cells.append(f'<{tag} style="{st}{num}{red}">{html.escape(fmt(n, x))}</{tag}>')
+            cells.append(f'<{tag} style="{st}{num}{red}">{html.escape(fmt(n, x, pattern=forms[n]))}</{tag}>')
         return "<tr>" + "".join(cells) + "</tr>"
 
     body = "".join(tr(r) for r in rows)
-    if total:
-        body += tr({**total, cols[0][0]: "總計"}).replace("<tr>", '<tr class="t">')
-    return f'<table style="{table_css(ob)}"><tr>' + "".join(f'<th style="{s}">{d}</th>' for (_, d, _), s in zip(cols, styles)) + f"</tr>{body}</table>"
+    head = "<tr>" + "".join(f'<th style="{s}">{d}</th>' for (_, d, _), s in zip(cols, styles)) + "</tr>"
+    if not total:
+        return f'<table class="z" style="{table_css(ob)}">{head}{body}</table>'
+    foot = tr({**total, cols[0][0]: "總計"}).replace("<tr>", '<tr class="t">')
+    over = (len(rows) + 2) * row > h - 4
+    widths = "".join(f'<col style="width:{w}%">' for w in col_widths(cols, rows + [total], forms))
+    top = f"height:{h - row - 6:.0f}px;overflow:hidden" if over else ""
+    bar = f'<div class="bar" style="height:{h - row - 14:.0f}px"></div>' if over else ""
+    grid = f'style="{table_css(ob)};table-layout:fixed;width:{"calc(100% - 12px)" if over else "100%"}"'
+    return f'<div style="{top}"><table class="z" {grid}><colgroup>{widths}</colgroup>{head}{body}</table></div><table {grid}><colgroup>{widths}</colgroup>{foot}</table>{bar}'
 
 
 def draw_pivot(v, h, q):
@@ -399,6 +424,8 @@ def render(folder, pages):
         t, b, bd = props(co, "title"), props(co, "background"), props(co, "border")
         plain = kind in ("shape", "textbox", "actionButton", "pageNavigator")
         title = lit(t, "text") if lit(t, "show", True) else None
+        if title is None and lit(t, "show", True) and "Measure" in t.get("text", {}).get("expr", {}):
+            title = q.get(t["text"]["expr"]["Measure"]["Property"])
         css, head = f"left:{p['x']}px;top:{p['y']}px;width:{w}px;height:{h}px;", ""
         if not plain and lit(b, "show", True):
             css += f"background:{rgba(color(b.get('color'), '#FFFFFF'), lit(b, 'transparency', 0))};"
@@ -418,7 +445,7 @@ def render(folder, pages):
                     f'border-bottom:{gap}px solid #c8c6c4">{html.escape(title)}</h3>')
         if kind == "shape":
             f, tx = props(ob, "fill"), props(ob, "text")
-            cut = "clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%,0 12px);" if lit(props(ob, "shape"), "tileShape") == "tabCutCorner" else ""
+            cut = "clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);" if lit(props(ob, "shape"), "tileShape") == "tabCutCorner" else ""
             css += "filter:drop-shadow(-2px 3px 4px rgba(0,0,0,.4));" if cut else ""
             body = (f'<div style="{cut}height:100%;background:{rgba(color(f.get("fillColor"), THEME[0]), lit(f, "transparency", 0))};color:#fff;font-weight:700;'
                     f'font-size:{lit(tx, "fontSize", 12) * PX:.1f}px;line-height:{h}px;text-align:center">{html.escape(lit(tx, "text", "") or "")}</div>')
@@ -437,7 +464,7 @@ def render(folder, pages):
             val = q.get(n)
             size = min(lit(lp, "fontSize", 27) * PX, (w - 12) / (len(fmt(n, val)) * .56))
             c = "#f00" if "報廢率" in n and (val or 0) > .005 else color(lp.get("color"), INK)
-            body = (f'<div style="padding-top:{5 if h > 80 else 0}px;text-align:center;color:{c};font-weight:{700 if lit(lp, "bold") else 400};text-decoration:{"underline" if lit(lp, "underline") else "none"};'
+            body = (f'<div class="{"dinb" if lit(lp, "bold") else "din"}" style="padding-top:{5 if h > 80 else 0}px;text-align:center;color:{c};font-weight:{700 if lit(lp, "bold") else 500};text-decoration:{"underline" if lit(lp, "underline") else "none"};'
                     f'font-size:{size:.1f}px;line-height:{ih:.0f}px;white-space:nowrap">{fmt(n, val)}</div>')
         elif kind == "cardVisual":
             n, d, _ = field(v["query"]["queryState"]["Data"]["projections"][0])
@@ -456,7 +483,9 @@ def render(folder, pages):
             body = draw_chart(v, w - 2, ih - 2, q)
         out.append(f'<div class="v" style="{css}">{head}{body}</div>')
     css = f"""*{{box-sizing:border-box;margin:0}}body{{width:{page['width']}px;height:{page['height']}px;position:relative;background:{rgba(color(bg['color']), lit(bg, 'transparency', 0))};overflow:hidden;
-    font:13px "Segoe UI","Microsoft JhengHei","Noto Sans TC","WenQuanYi Zen Hei",sans-serif;color:{INK}}}.v{{position:absolute;overflow:hidden}}.v:has(>div[style*=clip-path]){{overflow:visible}}svg{{display:block}}
+    font:13px "Segoe UI",Selawik,"Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif;color:{INK}}}.v{{position:absolute;overflow:hidden}}.v:has(>div[style*=clip-path]){{overflow:visible}}svg{{display:block}}
+    .dinb,h3{{font-family:DIN,Bahnschrift,"Barlow Semi Condensed","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}}.din{{font-family:DIN,Bahnschrift,"Barlow Semi Condensed Medium","Noto Sans CJK TC",sans-serif}}svg .din{{font-family:DIN,Bahnschrift,"Barlow Semi Condensed Light",sans-serif}}
+    .z tr:nth-child(odd):not(:first-child) td:not([style*=background]){{background:#ececec}}.bar{{position:absolute;right:3px;top:30px;width:7px;border-radius:4px;background:#a6a6a6}}
     .nav{{flex:1;text-align:center;background:#fff;border-radius:3px;color:{INK};font-weight:700;font-size:15px;box-shadow:1px 2px 5px rgba(0,0,0,.4)}}
     table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.35}}th{{font-size:var(--head);font-weight:var(--hw);padding:var(--pad) 5px;border-bottom:2px solid var(--b);border-right:var(--v);text-align:center;white-space:nowrap}}
     td{{padding:var(--pad) 6px;border-bottom:1px solid var(--line);border-right:var(--v);white-space:nowrap}}.h{{font-weight:700;text-align:left}}.g td,.t td{{font-weight:700}}.t td{{border-top:2px solid var(--b)}}

@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "part_history",
-  "displayName": "零件歷史資料",
+  "displayName": "歷史資料",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
@@ -50,19 +50,6 @@
             "expr": {
               "Literal": {
                 "Value": "20D"
-              }
-            }
-          }
-        }
-      }
-    ],
-    "outspacePane": [
-      {
-        "properties": {
-          "width": {
-            "expr": {
-              "Literal": {
-                "Value": "192L"
               }
             }
           }

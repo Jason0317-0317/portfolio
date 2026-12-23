@@ -22,10 +22,10 @@ AdventureWorks 是示範用的虛構資料，以上結論用來展示分析方�
 
 | 頁面 | 用途 |
 |---|---|
-| [成車生產日報表](docs/images/bike_daily.png) | 本月目標、累積進度與近 7 日明細 |
-| [成車歷史資料](docs/images/bike_history.png) | 依年月查詢產量、準時率與報廢原因（由按鈕進入） |
-| [零件生產日報表](docs/images/part_daily.png) | 同成車日報，對象為零組件與自製零件 |
-| [零件歷史資料](docs/images/part_history.png) | 同成車歷史資料（由按鈕進入） |
+| [零件生產日報表](docs/images/part_daily.png) | 本月目標、累積進度與近 7 日明細 |
+| [零件歷史資料](docs/images/part_history.png) | 依年月查詢產量、準時率與報廢原因（由按鈕進入） |
+| [成車生產日報表](docs/images/bike_daily.png) | 同零件日報，對象為自行車成車 |
+| [成車歷史資料](docs/images/bike_history.png) | 同零件歷史資料（由按鈕進入） |
 | [組裝日報表](docs/images/assembly.png) | 組裝工作站的工時、工序準時率與成車組裝明細 |
 | [成形焊接日報表](docs/images/forming.png) | 成形、焊接工作站的工時與工序準時率 |
 | [表面處理日報表](docs/images/finishing.png) | 拋光、塗裝工作站的工時與工序準時率 |
@@ -35,7 +35,7 @@ AdventureWorks 是示範用的虛構資料，以上結論用來展示分析方�
 | [延遲工單明細](docs/images/late_detail.png) | 近 7 日延遲完工的工單清單（由按鈕進入） |
 | [報廢工單統計](docs/images/scrap.png) | 近 12 個月報廢工單與原因明細 |
 
-![成車歷史資料](docs/images/bike_history.png)
+![零件歷史資料](docs/images/part_history.png)
 
 ![成形焊接日報表](docs/images/forming.png)
 
@@ -66,7 +66,7 @@ erDiagram
 - **知道資料的限制**：原始資料的計畫成本與實際成本完全相同，每個工作站的單次工時也固定，所以沒有做成本差異或效率分析，避免得出沒有意義的數字。
 - **可驗證**：每個數值量值都用 pandas 獨立重算，[對帳表](docs/validation.md)可用來核對 Power BI 的結果。
 
-41 個量值的完整公式見 [docs/measures.md](docs/measures.md)。
+46 個量值的完整公式見 [docs/measures.md](docs/measures.md)。
 
 ## 開啟方式
 

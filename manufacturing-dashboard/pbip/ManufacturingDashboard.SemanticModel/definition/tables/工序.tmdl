@@ -20,7 +20,7 @@ table 工序
 			    CALCULATE([工序數], KEEPFILTERS('工序'[延遲天數] <= 0)),
 			    [工序數]
 			)
-		formatString: 0.0%
+		formatString: 0.00%
 		lineageTag: ac93f983-8bca-588c-86b7-8e831bca6da1
 
 	measure 本月工時 =
@@ -69,7 +69,7 @@ table 工序
 			        '日期'[日期] >= EOMONTH(AsOf, -1) + 1,
 			        '日期'[日期] <= AsOf
 			    )
-		formatString: 0.0%
+		formatString: 0.00%
 		lineageTag: 00b44f3a-f7aa-5e66-994d-befb0e59f886
 
 	column 工單ID

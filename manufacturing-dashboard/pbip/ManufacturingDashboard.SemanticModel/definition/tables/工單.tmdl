@@ -7,7 +7,7 @@ table 工單
 		displayFolder: 0 基準
 		lineageTag: afe6a398-d07c-52a8-9b37-633173255b92
 
-	measure 資料基準標題 = "資料基準日：" & FORMAT([基準日], "yyyy/mm/dd")
+	measure 資料基準標題 = "資料最新日：" & FORMAT([基準日], "yyyy/mm/dd")
 		displayFolder: 0 基準
 		lineageTag: 3e687d15-5664-5704-b96c-24a5f66ae817
 
@@ -166,7 +166,7 @@ table 工單
 		lineageTag: 6595f70e-78b3-5902-943b-005fbcb8a69f
 
 	measure 本月目標達成率 = DIVIDE([本月入庫量], [本月入庫目標])
-		formatString: 0.0%
+		formatString: 0.00%
 		displayFolder: 2 本月
 		lineageTag: 045b43bd-b687-5687-ae75-d4c8aaed63af
 
@@ -174,7 +174,7 @@ table 工單
 			VAR AsOf = [基準日]
 			RETURN
 			    DIVIDE(DAY(AsOf), DAY(EOMONTH(AsOf, 0)))
-		formatString: 0.0%
+		formatString: 0.00%
 		displayFolder: 2 本月
 		lineageTag: 17138674-01c3-5fe9-9ea0-6838e323a85d
 
@@ -191,92 +191,80 @@ table 工單
 		displayFolder: 2 本月
 		lineageTag: d9e771bc-d518-556a-8189-d861e0acce00
 
-	/// 基準日之後回傳空白，折線不會往後延伸。
-	measure 本月累積入庫 =
+	/// 月初累積到所選日期；基準日之後維持在最新累積值。
+	measure 本月累積完工 =
 			VAR AsOf = [基準日]
-			VAR FirstDay = MIN('日期'[日期])
 			VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
 			RETURN
-			    IF(
-			        FirstDay <= AsOf,
-			        CALCULATE(
-			            [入庫量],
-			            REMOVEFILTERS('日期'),
-			            '日期'[日期] > EOMONTH(AsOf, -1),
-			            '日期'[日期] <= LastDay
-			        )
+			    CALCULATE(
+			        [投入數量],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] > EOMONTH(AsOf, -1),
+			        '日期'[日期] <= LastDay
+			    )
+		formatString: #,0
+		displayFolder: 2 本月
+		lineageTag: 4cec7f10-3cb3-5bcc-80e2-b3f60877d475
+
+	/// 月初累積到所選日期；基準日之後維持在最新累積值。
+	measure 本月累積入庫 =
+			VAR AsOf = [基準日]
+			VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
+			RETURN
+			    CALCULATE(
+			        [入庫量],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] > EOMONTH(AsOf, -1),
+			        '日期'[日期] <= LastDay
 			    )
 		formatString: #,0
 		displayFolder: 2 本月
 		lineageTag: d58bee2f-d99e-545c-80e0-09497b279a73
 
-	/// 目標依天數平均分攤。
-	measure 累積目標 =
-			VAR LastDay = MAX('日期'[日期])
-			RETURN
-			    [本月入庫目標] * DIVIDE(DAY(LastDay), DAY(EOMONTH(LastDay, 0)))
+	/// 差異即為報廢數量。
+	measure 入庫與完工差異 = [本月累積入庫] - [本月累積完工]
 		formatString: #,0
 		displayFolder: 2 本月
-		lineageTag: 3bfc3013-4c0b-50a1-aac9-789ec2cc07fc
+		lineageTag: 98dac868-7174-5498-ad63-9f59bc937230
 
-	measure 累積達成率 = DIVIDE([本月累積入庫], [本月入庫目標])
-		formatString: 0.0%
+	measure 累積完工達成率 = DIVIDE([本月累積完工], [本月入庫目標])
+		formatString: 0.00%
 		displayFolder: 2 本月
-		lineageTag: 83e0fc97-fdc2-59de-a8fa-cda550fd5230
+		lineageTag: 29f59638-b736-5b35-a45d-23b3f4cd8872
 
+	measure 累積入庫達成率 = DIVIDE([本月累積入庫], [本月入庫目標])
+		formatString: 0.00%
+		displayFolder: 2 本月
+		lineageTag: 680e3e32-2da1-5162-8cb4-3b84eae310a1
+
+	/// 所選日期占整個月的天數比例。
 	measure 累積時間進度 =
-			VAR AsOf = [基準日]
-			VAR FirstDay = MIN('日期'[日期])
-			VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
+			VAR LastDay = MAX('日期'[日期])
 			RETURN
-			    IF(
-			        FirstDay <= AsOf,
-			        DIVIDE(DAY(LastDay), DAY(EOMONTH(AsOf, 0)))
-			    )
-		formatString: 0.0%
+			    DIVIDE(DAY(LastDay), DAY(EOMONTH(LastDay, 0)))
+		formatString: 0.00%
 		displayFolder: 2 本月
 		lineageTag: 1cbe0f76-ec5a-5108-b6c4-c15c7c1fb57c
 
-	/// 去年同月到同一天為止，已完成當月入庫量的比例。
-	measure 去年同期累積進度 =
-			VAR AsOf = [基準日]
-			VAR FirstDay = MIN('日期'[日期])
-			VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
-			RETURN
-			    IF(
-			        FirstDay <= AsOf,
-			        DIVIDE(
-			            CALCULATE(
-			                [入庫量],
-			                REMOVEFILTERS('日期'),
-			                '日期'[日期] > EOMONTH(AsOf, -13),
-			                '日期'[日期] <= EDATE(LastDay, -12)
-			            ),
-			            CALCULATE(
-			                [入庫量],
-			                REMOVEFILTERS('日期'),
-			                '日期'[日期] > EOMONTH(AsOf, -13),
-			                '日期'[日期] <= EOMONTH(AsOf, -12)
-			            )
-			        )
-			    )
-		formatString: 0.0%
-		displayFolder: 2 本月
-		lineageTag: 216e03c8-6144-56b0-a227-742c7ed95be1
+	measure '標題 生產目標' = FORMAT(MONTH([基準日]), "0") & "月生產總目標(件)"
+		displayFolder: 0 標題
+		lineageTag: 075162dc-0dd6-59cd-a522-ad26f667ddcc
 
-	/// 累積入庫量減去同一天應達到的目標。
-	measure 與目標差異 =
-			VAR AsOf = [基準日]
-			VAR FirstDay = MIN('日期'[日期])
-			VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
-			RETURN
-			    IF(
-			        FirstDay <= AsOf,
-			        [本月累積入庫] - [本月入庫目標] * [累積時間進度]
-			    )
-		formatString: #,0
-		displayFolder: 2 本月
-		lineageTag: 3162a0fd-765f-5164-a843-86c162aaff22
+	measure '標題 完工數量' = FORMAT(MONTH([基準日]), "0") & "月完工數量(件)"
+		displayFolder: 0 標題
+		lineageTag: 349cfede-c58a-50ef-af74-f6d830faa2fa
+
+	measure '標題 入庫量' = FORMAT(MONTH([基準日]), "0") & "月入庫量(件)"
+		displayFolder: 0 標題
+		lineageTag: 578b10e6-c4f0-5014-89aa-c2f6a6310c4d
+
+	measure '標題 報廢率' = FORMAT(MONTH([基準日]), "0") & "月成品累計報廢率"
+		displayFolder: 0 標題
+		lineageTag: f38e5f30-e736-55b0-8a7b-177a9c2a41d2
+
+	measure '標題 時間進度' = FORMAT(MONTH([基準日]), "0") & "月累積使用天數比"
+		displayFolder: 0 標題
+		lineageTag: fdf5101c-d5f1-5e16-a93b-fbf007d72cdf
 
 	measure 報廢量 = SUM('工單'[報廢數量])
 		formatString: #,0
@@ -299,7 +287,7 @@ table 工單
 			    CALCULATE([工單數], KEEPFILTERS('工單'[延遲天數] <= 0)),
 			    [工單數]
 			)
-		formatString: 0.0%
+		formatString: 0.00%
 		displayFolder: 4 交期
 		lineageTag: 6e877a22-8f78-58e5-986e-b7dedc58c5da
 

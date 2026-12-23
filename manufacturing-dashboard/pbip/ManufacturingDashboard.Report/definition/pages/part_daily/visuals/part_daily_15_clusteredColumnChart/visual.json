@@ -42,11 +42,11 @@
                       "Entity": "工單"
                     }
                   },
-                  "Property": "累積達成率"
+                  "Property": "累積完工達成率"
                 }
               },
-              "queryRef": "工單.累積達成率",
-              "nativeQueryRef": "累積達成率"
+              "queryRef": "工單.累積完工達成率",
+              "nativeQueryRef": "累積完工達成率"
             },
             {
               "field": {
@@ -56,11 +56,11 @@
                       "Entity": "工單"
                     }
                   },
-                  "Property": "去年同期累積進度"
+                  "Property": "累積入庫達成率"
                 }
               },
-              "queryRef": "工單.去年同期累積進度",
-              "nativeQueryRef": "去年同期累積進度"
+              "queryRef": "工單.累積入庫達成率",
+              "nativeQueryRef": "累積入庫達成率"
             },
             {
               "field": {
@@ -74,7 +74,8 @@
                 }
               },
               "queryRef": "工單.累積時間進度",
-              "nativeQueryRef": "累積時間進度"
+              "nativeQueryRef": "累積預計時間使用比",
+              "displayName": "累積預計時間使用比"
             }
           ]
         }
@@ -185,7 +186,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'本月每週累積進度'"
+                  "Value": "'本月每週總達成率'"
                 }
               }
             },

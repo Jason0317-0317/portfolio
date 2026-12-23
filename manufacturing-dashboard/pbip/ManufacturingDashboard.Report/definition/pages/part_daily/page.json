@@ -62,7 +62,7 @@
           "width": {
             "expr": {
               "Literal": {
-                "Value": "192L"
+                "Value": "182L"
               }
             }
           }

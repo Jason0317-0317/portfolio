@@ -107,4 +107,5 @@ def test_wip_splits_add_up():
 
 def test_cumulative_ends_at_month_total():
     assert m.evaluate("本月累積入庫", m.Ctx((m.AS_OF,))) == m.evaluate("本月入庫量")
-    assert m.evaluate("本月累積入庫", m.Ctx((m.AS_OF + pd.Timedelta(days=1),))) is None
+    assert m.evaluate("本月累積入庫", m.Ctx((m.M1,))) == m.evaluate("本月入庫量")  # 基準日之後不再增加
+    assert m.evaluate("累積時間進度", m.Ctx((m.M1,))) == 1
