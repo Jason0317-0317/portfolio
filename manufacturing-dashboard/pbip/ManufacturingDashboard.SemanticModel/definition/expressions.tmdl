@@ -1,0 +1,15 @@
+expression DataFolder = "C:\manufacturing-dashboard\data\model" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 982907fa-2d92-568f-a86a-671c9dc6cec7
+
+	annotation PBI_ResultType = Text
+
+expression AsOfDate = #date(2025, 5, 16) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: 132fbbd2-c58e-5553-939f-471ce0a9df3e
+
+	annotation PBI_ResultType = Date
+
+expression TargetGrowth = 0.1 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 43b9b3cd-48c6-505a-b125-1a9f9f6d5999
+
+	annotation PBI_ResultType = Number
+

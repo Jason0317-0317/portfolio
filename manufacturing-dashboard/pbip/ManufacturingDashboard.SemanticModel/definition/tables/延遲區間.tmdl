@@ -1,0 +1,30 @@
+table 延遲區間
+	lineageTag: 7c82f496-69d1-504a-bbff-3e0d72535a18
+
+	column 延遲區間
+		dataType: string
+		lineageTag: 2fb97da9-3121-5493-8919-4988da25f1a1
+		summarizeBy: none
+		sourceColumn: 延遲區間
+		sortByColumn: 排序
+
+	column 排序
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1b7f2896-03e4-5fbb-b2da-84e1f859d783
+		summarizeBy: none
+		sourceColumn: 排序
+
+	partition 延遲區間 = m
+		mode: import
+		source =
+				let
+				    來源 = Csv.Document(File.Contents(DataFolder & "\dim_delay_band.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    標頭 = Table.PromoteHeaders(來源, [PromoteAllScalars = true]),
+				    類型 = Table.TransformColumnTypes(標頭, {{"延遲區間", type text}, {"排序", Int64.Type}}, "en-US")
+				in
+				    類型
+
+	annotation PBI_ResultType = Table
+

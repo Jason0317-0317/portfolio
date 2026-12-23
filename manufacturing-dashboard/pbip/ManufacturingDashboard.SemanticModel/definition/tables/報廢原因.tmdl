@@ -1,0 +1,29 @@
+table 報廢原因
+	lineageTag: 1e6efb99-31f9-5325-8c9b-42b94c796403
+
+	column 報廢原因ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 62be8b46-2d06-5b75-875a-73fa53f9c41b
+		summarizeBy: none
+		sourceColumn: 報廢原因ID
+
+	column 報廢原因
+		dataType: string
+		lineageTag: 678a53b8-051f-5059-91c4-73e367d91036
+		summarizeBy: none
+		sourceColumn: 報廢原因
+
+	partition 報廢原因 = m
+		mode: import
+		source =
+				let
+				    來源 = Csv.Document(File.Contents(DataFolder & "\dim_scrap_reason.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    標頭 = Table.PromoteHeaders(來源, [PromoteAllScalars = true]),
+				    類型 = Table.TransformColumnTypes(標頭, {{"報廢原因ID", Int64.Type}, {"報廢原因", type text}}, "en-US")
+				in
+				    類型
+
+	annotation PBI_ResultType = Table
+

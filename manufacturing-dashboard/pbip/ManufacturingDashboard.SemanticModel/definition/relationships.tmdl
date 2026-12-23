@@ -1,0 +1,38 @@
+relationship 5d4ff510-652c-539e-87cf-34726ccdacaa
+	fromColumn: 工單.完工日
+	toColumn: 日期.日期
+
+relationship afc85d69-6ad5-5512-ac3c-d48abc3c8f7e
+	isActive: false
+	fromColumn: 工單.開工日
+	toColumn: 日期.日期
+
+relationship 23782f6b-8fe3-51f1-add1-cb689f329031
+	isActive: false
+	fromColumn: 工單.到期日
+	toColumn: 日期.日期
+
+relationship 752eb4aa-26ff-55d5-bd10-9a30651ac77f
+	fromColumn: 工單.產品ID
+	toColumn: 產品.產品ID
+
+relationship a20c51e6-47cf-5a44-bc87-492cb8df5a43
+	fromColumn: 工單.報廢原因ID
+	toColumn: 報廢原因.報廢原因ID
+
+relationship d28c87de-81de-5b0b-9022-152381326b2c
+	fromColumn: 工單.延遲區間
+	toColumn: 延遲區間.延遲區間
+
+relationship 35afe476-00e0-5011-a07b-91af8983b2e5
+	fromColumn: 工序.實際完工日
+	toColumn: 日期.日期
+
+relationship f3d8b33d-ffc5-5a69-b64f-8f2a35cc37d6
+	fromColumn: 工序.產品ID
+	toColumn: 產品.產品ID
+
+relationship 73021cb4-7ae9-53d7-b5ba-de039c07c419
+	fromColumn: 工序.工作站ID
+	toColumn: 工作站.工作站ID
+

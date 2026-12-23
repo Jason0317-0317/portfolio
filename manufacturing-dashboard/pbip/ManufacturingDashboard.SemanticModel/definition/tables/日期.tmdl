@@ -1,0 +1,112 @@
+table 日期
+	lineageTag: 7b3db738-c710-5c61-bef0-532bedf40dfa
+	dataCategory: Time
+
+	column 日期
+		dataType: dateTime
+		isKey
+		formatString: yyyy/mm/dd
+		lineageTag: 2049b497-58ef-5f16-9424-3171af90ff88
+		summarizeBy: none
+		sourceColumn: 日期
+
+	column 年
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c9a0154-06e2-5ed1-abd4-8a2919920eaa
+		summarizeBy: none
+		sourceColumn: 年
+
+	column 月
+		dataType: int64
+		formatString: 0
+		lineageTag: 0aaf8255-45f1-52a5-840d-f01776519e1e
+		summarizeBy: none
+		sourceColumn: 月
+
+	column 月份
+		dataType: string
+		lineageTag: ce041c2f-475e-5bac-a5f7-ac97f16bb8ea
+		summarizeBy: none
+		sourceColumn: 月份
+
+	column 年月
+		dataType: string
+		lineageTag: b5f0119c-4174-5922-a630-0cd071edd7fc
+		summarizeBy: none
+		sourceColumn: 年月
+
+	column 週次
+		dataType: string
+		lineageTag: c5efe3a5-80bf-5561-aca6-217c98846c61
+		summarizeBy: none
+		sourceColumn: 週次
+
+	column 星期
+		dataType: string
+		lineageTag: 8427a62d-9ec8-5d02-a7a4-6f5605ea4dd5
+		summarizeBy: none
+		sourceColumn: 星期
+
+	column 近7日 =
+			VAR AsOf = MAX('報表參數'[基準日])
+			RETURN
+			    IF('日期'[日期] > AsOf - 7 && '日期'[日期] <= AsOf, 1, 0)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 879ceb20-1295-5ea2-b44a-17973b52d943
+		summarizeBy: none
+
+	column 本月 =
+			VAR AsOf = MAX('報表參數'[基準日])
+			RETURN
+			    IF('日期'[日期] > EOMONTH(AsOf, -1) && '日期'[日期] <= EOMONTH(AsOf, 0), 1, 0)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 28f7243a-4225-5540-b982-6b4310ef0431
+		summarizeBy: none
+
+	column 近6個月 =
+			VAR AsOf = MAX('報表參數'[基準日])
+			RETURN
+			    IF('日期'[日期] > EOMONTH(AsOf, -6) && '日期'[日期] <= AsOf, 1, 0)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7559aa47-73d0-5f28-ac69-4d94774abc8f
+		summarizeBy: none
+
+	column 近12個月 =
+			VAR AsOf = MAX('報表參數'[基準日])
+			RETURN
+			    IF('日期'[日期] > EOMONTH(AsOf, -12) && '日期'[日期] <= AsOf, 1, 0)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ce72a4ae-18f7-5ddb-9881-b68ee5f45e6b
+		summarizeBy: none
+
+	column 已發生 =
+			VAR AsOf = MAX('報表參數'[基準日])
+			RETURN
+			    IF('日期'[日期] <= AsOf, 1, 0)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8220ac26-7fd3-5d6a-bf44-c6e1fba7040d
+		summarizeBy: none
+
+	partition 日期 = m
+		mode: import
+		source =
+				let
+				    來源 = Csv.Document(File.Contents(DataFolder & "\dim_date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    標頭 = Table.PromoteHeaders(來源, [PromoteAllScalars = true]),
+				    類型 = Table.TransformColumnTypes(標頭, {{"日期", type date}, {"年", Int64.Type}, {"月", Int64.Type}, {"月份", type text}, {"年月", type text}, {"週次", type text}, {"星期", type text}}, "en-US")
+				in
+				    類型
+
+	annotation PBI_ResultType = Table
+

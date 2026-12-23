@@ -1,0 +1,7 @@
+*.pbix
+*.pbit
+**/.pbi/
+*.abf
+localSettings.json
+__pycache__/
+.pytest_cache/

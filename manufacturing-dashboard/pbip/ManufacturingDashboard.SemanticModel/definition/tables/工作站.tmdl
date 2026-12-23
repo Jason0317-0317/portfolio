@@ -1,0 +1,44 @@
+table 工作站
+	lineageTag: fadcd72f-bf5a-55d6-b6ee-9f6486821978
+
+	column 工作站ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 59ef2185-7f2d-5b11-8db6-b56659de9d5b
+		summarizeBy: none
+		sourceColumn: 工作站ID
+
+	column 工作站
+		dataType: string
+		lineageTag: 9d8d53dd-79d1-5808-ad15-d1cda296a9e2
+		summarizeBy: none
+		sourceColumn: 工作站
+		sortByColumn: 排序
+
+	column 製程
+		dataType: string
+		lineageTag: c9c7a46f-b173-5c93-8ee2-ac8a2ce15dbf
+		summarizeBy: none
+		sourceColumn: 製程
+
+	column 排序
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7cbc2aeb-63b6-50af-8b04-59254a64ed66
+		summarizeBy: none
+		sourceColumn: 排序
+
+	partition 工作站 = m
+		mode: import
+		source =
+				let
+				    來源 = Csv.Document(File.Contents(DataFolder & "\dim_station.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    標頭 = Table.PromoteHeaders(來源, [PromoteAllScalars = true]),
+				    類型 = Table.TransformColumnTypes(標頭, {{"工作站ID", Int64.Type}, {"工作站", type text}, {"製程", type text}, {"排序", Int64.Type}}, "en-US")
+				in
+				    類型
+
+	annotation PBI_ResultType = Table
+

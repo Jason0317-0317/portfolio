@@ -1,0 +1,163 @@
+table 工序
+	lineageTag: 576e9be8-c583-5144-9c77-dcf55f69b8c5
+
+	measure 工時 = SUM('工序'[工時])
+		formatString: #,0
+		lineageTag: 91eea849-f799-5c29-949a-5eaeb82211e7
+
+	measure 加工成本 = SUM('工序'[加工成本])
+		formatString: #,0
+		lineageTag: 7f7a6922-91e9-5213-9d59-15f4ddbdb849
+
+	/// 依實際完工日計算。
+	measure 工序數 = COUNTROWS('工序')
+		formatString: #,0
+		lineageTag: f1a67dda-da8a-558f-bb9e-6ca62296c784
+
+	/// 實際完工日不晚於預計完工日視為準時。
+	measure 工序準時率 =
+			DIVIDE(
+			    CALCULATE([工序數], KEEPFILTERS('工序'[延遲天數] <= 0)),
+			    [工序數]
+			)
+		formatString: 0.0%
+		lineageTag: ac93f983-8bca-588c-86b7-8e831bca6da1
+
+	measure 本月工時 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [工時],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] >= EOMONTH(AsOf, -1) + 1,
+			        '日期'[日期] <= AsOf
+			    )
+		formatString: #,0
+		lineageTag: 3197c85d-0a7f-59c8-8695-2f959e01ef56
+
+	/// 完整的上一個月。
+	measure 上月工時 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [工時],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] >= EOMONTH(AsOf, -2) + 1,
+			        '日期'[日期] <= EOMONTH(AsOf, -1)
+			    )
+		formatString: #,0
+		lineageTag: 4c9a91ab-cfdb-5d13-8fb0-757821173cf4
+
+	measure 本月工序數 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [工序數],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] >= EOMONTH(AsOf, -1) + 1,
+			        '日期'[日期] <= AsOf
+			    )
+		formatString: #,0
+		lineageTag: 79b00fa5-eeaf-5f2b-8769-69fe70f65ff9
+
+	measure 本月工序準時率 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [工序準時率],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] >= EOMONTH(AsOf, -1) + 1,
+			        '日期'[日期] <= AsOf
+			    )
+		formatString: 0.0%
+		lineageTag: 00b44f3a-f7aa-5e66-994d-befb0e59f886
+
+	column 工單ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 428628de-2833-5866-9da9-cc1a8ae3a7c7
+		summarizeBy: none
+		sourceColumn: 工單ID
+
+	column 產品ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 580e6ec8-b0de-507f-b132-38471d53bb26
+		summarizeBy: none
+		sourceColumn: 產品ID
+
+	column 工序
+		dataType: int64
+		formatString: 0
+		lineageTag: 881278f0-ca73-5a36-af4e-34de43115407
+		summarizeBy: none
+		sourceColumn: 工序
+
+	column 工作站ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f9d5268b-e127-5f84-a418-d60e1c1ea42c
+		summarizeBy: none
+		sourceColumn: 工作站ID
+
+	column 預計完工日
+		dataType: dateTime
+		isHidden
+		formatString: yyyy/mm/dd
+		lineageTag: 3dca2d10-95ed-5657-8f25-87f37f5e062b
+		summarizeBy: none
+		sourceColumn: 預計完工日
+
+	column 實際開工日
+		dataType: dateTime
+		isHidden
+		formatString: yyyy/mm/dd
+		lineageTag: a45fe6bc-5dcf-5139-b959-69883071f438
+		summarizeBy: none
+		sourceColumn: 實際開工日
+
+	column 實際完工日
+		dataType: dateTime
+		isHidden
+		formatString: yyyy/mm/dd
+		lineageTag: 5c3caba3-2e09-56b9-868c-ca14e8bea3c3
+		summarizeBy: none
+		sourceColumn: 實際完工日
+
+	column 工時
+		dataType: double
+		isHidden
+		lineageTag: e20dcd08-b2a9-527a-a5cf-68dd9350ae2b
+		summarizeBy: none
+		sourceColumn: 工時
+
+	column 加工成本
+		dataType: double
+		isHidden
+		lineageTag: dd2fc573-b664-5d85-bfa6-f6ff6c6e6c75
+		summarizeBy: none
+		sourceColumn: 加工成本
+
+	column 延遲天數
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c33bc379-e1f0-57b3-a546-80e3e56b9641
+		summarizeBy: none
+		sourceColumn: 延遲天數
+
+	partition 工序 = m
+		mode: import
+		source =
+				let
+				    來源 = Csv.Document(File.Contents(DataFolder & "\fact_operation.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    標頭 = Table.PromoteHeaders(來源, [PromoteAllScalars = true]),
+				    類型 = Table.TransformColumnTypes(標頭, {{"工單ID", Int64.Type}, {"產品ID", Int64.Type}, {"工序", Int64.Type}, {"工作站ID", Int64.Type}, {"預計完工日", type date}, {"實際開工日", type date}, {"實際完工日", type date}, {"工時", type number}, {"加工成本", type number}, {"延遲天數", Int64.Type}}, "en-US")
+				in
+				    類型
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,47 @@
+table 產品
+	lineageTag: 9425327c-4ab4-5f96-b725-25371e9e4d0c
+
+	column 產品ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96c7d632-b9f9-5c73-ab49-b7224625f55d
+		summarizeBy: none
+		sourceColumn: 產品ID
+
+	column 產品編號
+		dataType: string
+		lineageTag: ffcc2699-22a4-5c30-8eec-d0c181488539
+		summarizeBy: none
+		sourceColumn: 產品編號
+
+	column 產品名稱
+		dataType: string
+		lineageTag: e18ab18f-daa1-5b43-bfa9-e418c1cf43f9
+		summarizeBy: none
+		sourceColumn: 產品名稱
+
+	column 類別
+		dataType: string
+		lineageTag: fd7ef058-3ffb-5fe4-971c-5901ba923eac
+		summarizeBy: none
+		sourceColumn: 類別
+
+	column 子類別
+		dataType: string
+		lineageTag: d9b0c7b2-890d-5381-b2dc-fe678bdb8117
+		summarizeBy: none
+		sourceColumn: 子類別
+
+	partition 產品 = m
+		mode: import
+		source =
+				let
+				    來源 = Csv.Document(File.Contents(DataFolder & "\dim_product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    標頭 = Table.PromoteHeaders(來源, [PromoteAllScalars = true]),
+				    類型 = Table.TransformColumnTypes(標頭, {{"產品ID", Int64.Type}, {"產品編號", type text}, {"產品名稱", type text}, {"類別", type text}, {"子類別", type text}}, "en-US")
+				in
+				    類型
+
+	annotation PBI_ResultType = Table
+

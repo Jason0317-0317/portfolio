@@ -1,0 +1,21 @@
+model Model
+	culture: zh-TW
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: zh-TW
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "AsOfDate", "TargetGrowth", "工單", "工序", "產品", "工作站", "報廢原因", "延遲區間", "日期", "報表參數"]
+
+ref table 工單
+ref table 工序
+ref table 產品
+ref table 工作站
+ref table 報廢原因
+ref table 延遲區間
+ref table 日期
+ref table 報表參數
+

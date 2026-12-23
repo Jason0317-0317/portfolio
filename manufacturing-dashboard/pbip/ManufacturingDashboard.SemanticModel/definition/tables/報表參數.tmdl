@@ -1,0 +1,23 @@
+table 報表參數
+	lineageTag: b120c41f-ad9a-576e-be80-f37f33f17f7d
+
+	column 基準日
+		dataType: dateTime
+		formatString: yyyy/mm/dd
+		lineageTag: 6012398e-a553-55ec-9106-b27d00a726ef
+		summarizeBy: none
+		sourceColumn: 基準日
+
+	column 目標成長率
+		dataType: double
+		formatString: 0%
+		lineageTag: eb792d17-7341-5f65-a9d0-9a732c297828
+		summarizeBy: none
+		sourceColumn: 目標成長率
+
+	partition 報表參數 = m
+		mode: import
+		source = #table(type table [基準日 = date, 目標成長率 = number], {{Date.From(AsOfDate), TargetGrowth}})
+
+	annotation PBI_ResultType = Table
+

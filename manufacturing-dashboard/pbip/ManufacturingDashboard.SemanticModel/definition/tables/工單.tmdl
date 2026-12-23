@@ -1,0 +1,421 @@
+table 工單
+	lineageTag: 33527024-222c-5bb1-b549-b0c2fe5d55a0
+
+	/// 報表的「今天」。範例資料止於 2025 年，因此不使用 TODAY()。
+	measure 基準日 = MAX('報表參數'[基準日])
+		formatString: yyyy/mm/dd
+		displayFolder: 0 基準
+		lineageTag: afe6a398-d07c-52a8-9b37-633173255b92
+
+	measure 資料基準標題 = "資料基準日：" & FORMAT([基準日], "yyyy/mm/dd")
+		displayFolder: 0 基準
+		lineageTag: 3e687d15-5664-5704-b96c-24a5f66ae817
+
+	/// 依完工日計算。
+	measure 工單數 = COUNTROWS('工單')
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 4c218be3-69ff-5e3a-a5bd-75c68b740151
+
+	measure 投入數量 = SUM('工單'[訂單數量])
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 1dce34d6-6d86-5ca7-a1e1-bad85e002566
+
+	/// 合格入庫數量，依完工日計算。
+	measure 入庫量 = SUM('工單'[入庫數量])
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 8fd7cbda-b044-5027-bf8a-623bfd7ac690
+
+	/// 改用開工日的非作用中關聯。
+	measure 投產工單數 = CALCULATE([工單數], USERELATIONSHIP('工單'[開工日], '日期'[日期]))
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 2b7731fe-609c-5430-8fd1-e8b193fed874
+
+	/// 改用開工日的非作用中關聯。
+	measure 投產數量 = CALCULATE([投入數量], USERELATIONSHIP('工單'[開工日], '日期'[日期]))
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 9c05d5a1-e303-5803-9875-fbc25a0ebdd7
+
+	/// 基準日當天已開工、尚未完工。
+	measure 在製工單數 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [工單數],
+			        REMOVEFILTERS('日期'),
+			        '工單'[開工日] <= AsOf,
+			        '工單'[完工日] > AsOf
+			    )
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 79ed9436-2407-5054-8fa6-f539a42b31d1
+
+	/// 基準日當天已開工、尚未完工。
+	measure 在製數量 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [投入數量],
+			        REMOVEFILTERS('日期'),
+			        '工單'[開工日] <= AsOf,
+			        '工單'[完工日] > AsOf
+			    )
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 0ec572ed-6a92-518c-a082-b5cbab1a7deb
+
+	/// 基準日當天仍在製，且已超過到期日。
+	measure 逾期在製工單數 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE([在製工單數], '工單'[到期日] < AsOf)
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: d7a6e64b-8b60-56a8-a52b-704786493ce6
+
+	measure 逾期在製數量 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE([在製數量], '工單'[到期日] < AsOf)
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 4708b793-5371-5071-91e6-b868ed39335e
+
+	measure 未逾期在製工單數 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE([在製工單數], '工單'[到期日] >= AsOf)
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 81b970ad-9a6b-50ff-ab87-9e337e70839f
+
+	measure 未逾期在製數量 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE([在製數量], '工單'[到期日] >= AsOf)
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: d1c0505b-cdca-5fd8-b3b3-2cd8f633eaf0
+
+	measure 七日內到期工單數 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [在製工單數],
+			        '工單'[到期日] >= AsOf,
+			        '工單'[到期日] <= AsOf + 7
+			    )
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: fd06c725-4bfe-5ac3-a29f-25d943c585b4
+
+	measure 七日後到期工單數 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE([在製工單數], '工單'[到期日] > AsOf + 7)
+		formatString: #,0
+		displayFolder: 1 產量
+		lineageTag: 144a236c-30b1-5e79-8e96-750ff48bac88
+
+	/// 本月完工工單的訂單數量，含報廢。
+	measure 本月完工數量 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [投入數量],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] >= EOMONTH(AsOf, -1) + 1,
+			        '日期'[日期] <= AsOf
+			    )
+		formatString: #,0
+		displayFolder: 2 本月
+		lineageTag: dc293c31-4d1c-5f4e-a86d-4b181c57ada3
+
+	measure 本月入庫量 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [入庫量],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] >= EOMONTH(AsOf, -1) + 1,
+			        '日期'[日期] <= AsOf
+			    )
+		formatString: #,0
+		displayFolder: 2 本月
+		lineageTag: 44c833a8-5d1b-5124-b278-710425b5a6aa
+
+	/// 近 12 個完整月份的平均入庫量，加上目標成長率。
+	measure 本月入庫目標 =
+			VAR AsOf = [基準日]
+			VAR Growth = MAX('報表參數'[目標成長率])
+			VAR Last12Months =
+			    CALCULATE(
+			        [入庫量],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] > EOMONTH(AsOf, -13),
+			        '日期'[日期] <= EOMONTH(AsOf, -1)
+			    )
+			RETURN
+			    DIVIDE(Last12Months, 12) * (1 + Growth)
+		formatString: #,0
+		displayFolder: 2 本月
+		lineageTag: 6595f70e-78b3-5902-943b-005fbcb8a69f
+
+	measure 本月目標達成率 = DIVIDE([本月入庫量], [本月入庫目標])
+		formatString: 0.0%
+		displayFolder: 2 本月
+		lineageTag: 045b43bd-b687-5687-ae75-d4c8aaed63af
+
+	measure 本月時間進度 =
+			VAR AsOf = [基準日]
+			RETURN
+			    DIVIDE(DAY(AsOf), DAY(EOMONTH(AsOf, 0)))
+		formatString: 0.0%
+		displayFolder: 2 本月
+		lineageTag: 17138674-01c3-5fe9-9ea0-6838e323a85d
+
+	measure 本月報廢率 =
+			VAR AsOf = [基準日]
+			RETURN
+			    CALCULATE(
+			        [報廢率],
+			        REMOVEFILTERS('日期'),
+			        '日期'[日期] >= EOMONTH(AsOf, -1) + 1,
+			        '日期'[日期] <= AsOf
+			    )
+		formatString: 0.00%
+		displayFolder: 2 本月
+		lineageTag: d9e771bc-d518-556a-8189-d861e0acce00
+
+	/// 基準日之後回傳空白，折線不會往後延伸。
+	measure 本月累積入庫 =
+			VAR AsOf = [基準日]
+			VAR FirstDay = MIN('日期'[日期])
+			VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
+			RETURN
+			    IF(
+			        FirstDay <= AsOf,
+			        CALCULATE(
+			            [入庫量],
+			            REMOVEFILTERS('日期'),
+			            '日期'[日期] > EOMONTH(AsOf, -1),
+			            '日期'[日期] <= LastDay
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 2 本月
+		lineageTag: d58bee2f-d99e-545c-80e0-09497b279a73
+
+	/// 目標依天數平均分攤。
+	measure 累積目標 =
+			VAR LastDay = MAX('日期'[日期])
+			RETURN
+			    [本月入庫目標] * DIVIDE(DAY(LastDay), DAY(EOMONTH(LastDay, 0)))
+		formatString: #,0
+		displayFolder: 2 本月
+		lineageTag: 3bfc3013-4c0b-50a1-aac9-789ec2cc07fc
+
+	measure 累積達成率 = DIVIDE([本月累積入庫], [本月入庫目標])
+		formatString: 0.0%
+		displayFolder: 2 本月
+		lineageTag: 83e0fc97-fdc2-59de-a8fa-cda550fd5230
+
+	measure 累積時間進度 =
+			VAR AsOf = [基準日]
+			VAR FirstDay = MIN('日期'[日期])
+			VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
+			RETURN
+			    IF(
+			        FirstDay <= AsOf,
+			        DIVIDE(DAY(LastDay), DAY(EOMONTH(AsOf, 0)))
+			    )
+		formatString: 0.0%
+		displayFolder: 2 本月
+		lineageTag: 1cbe0f76-ec5a-5108-b6c4-c15c7c1fb57c
+
+	/// 去年同月到同一天為止，已完成當月入庫量的比例。
+	measure 去年同期累積進度 =
+			VAR AsOf = [基準日]
+			VAR FirstDay = MIN('日期'[日期])
+			VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
+			RETURN
+			    IF(
+			        FirstDay <= AsOf,
+			        DIVIDE(
+			            CALCULATE(
+			                [入庫量],
+			                REMOVEFILTERS('日期'),
+			                '日期'[日期] > EOMONTH(AsOf, -13),
+			                '日期'[日期] <= EDATE(LastDay, -12)
+			            ),
+			            CALCULATE(
+			                [入庫量],
+			                REMOVEFILTERS('日期'),
+			                '日期'[日期] > EOMONTH(AsOf, -13),
+			                '日期'[日期] <= EOMONTH(AsOf, -12)
+			            )
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: 2 本月
+		lineageTag: 216e03c8-6144-56b0-a227-742c7ed95be1
+
+	/// 累積入庫量減去同一天應達到的目標。
+	measure 與目標差異 =
+			VAR AsOf = [基準日]
+			VAR FirstDay = MIN('日期'[日期])
+			VAR LastDay = MIN(MAX('日期'[日期]), AsOf)
+			RETURN
+			    IF(
+			        FirstDay <= AsOf,
+			        [本月累積入庫] - [本月入庫目標] * [累積時間進度]
+			    )
+		formatString: #,0
+		displayFolder: 2 本月
+		lineageTag: 3162a0fd-765f-5164-a843-86c162aaff22
+
+	measure 報廢量 = SUM('工單'[報廢數量])
+		formatString: #,0
+		displayFolder: 3 品質
+		lineageTag: 67553668-c2be-5f87-989f-4761cd21f5e9
+
+	measure 報廢率 = DIVIDE([報廢量], [投入數量])
+		formatString: 0.00%
+		displayFolder: 3 品質
+		lineageTag: 16da2eee-a106-5e9d-b42e-07372d3f2a1e
+
+	measure 報廢工單數 = CALCULATE([工單數], KEEPFILTERS('工單'[報廢數量] > 0))
+		formatString: #,0
+		displayFolder: 3 品質
+		lineageTag: c6c18e5e-2515-54c2-b1cd-c2b24df3930e
+
+	/// 完工日不晚於到期日視為準時。
+	measure 準時完工率 =
+			DIVIDE(
+			    CALCULATE([工單數], KEEPFILTERS('工單'[延遲天數] <= 0)),
+			    [工單數]
+			)
+		formatString: 0.0%
+		displayFolder: 4 交期
+		lineageTag: 6e877a22-8f78-58e5-986e-b7dedc58c5da
+
+	measure 延遲工單數 = CALCULATE([工單數], KEEPFILTERS('工單'[延遲天數] > 0))
+		formatString: #,0
+		displayFolder: 4 交期
+		lineageTag: b5500439-44fd-5723-bdda-c305cb4d9531
+
+	/// 只計延遲工單。
+	measure 平均延遲天數 =
+			CALCULATE(
+			    AVERAGE('工單'[延遲天數]),
+			    KEEPFILTERS('工單'[延遲天數] > 0)
+			)
+		formatString: 0.0
+		displayFolder: 4 交期
+		lineageTag: 895e75b2-306e-5412-ae62-01a9b47ad15a
+
+	column 工單ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 443d3137-aae3-586f-9be6-6d19487899f3
+		summarizeBy: none
+		sourceColumn: 工單ID
+
+	column 產品ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dba5b4c4-abe1-58ca-b8a5-28562d3e7742
+		summarizeBy: none
+		sourceColumn: 產品ID
+
+	column 訂單數量
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ceff5e20-6684-5453-98e1-d97afccd2a0b
+		summarizeBy: none
+		sourceColumn: 訂單數量
+
+	column 入庫數量
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 641f013d-8e39-5e0f-adc9-fd38ef92e920
+		summarizeBy: none
+		sourceColumn: 入庫數量
+
+	column 報廢數量
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 417b7769-f155-521e-8540-84d262924623
+		summarizeBy: none
+		sourceColumn: 報廢數量
+
+	column 開工日
+		dataType: dateTime
+		formatString: yyyy/mm/dd
+		lineageTag: 2dddcdd2-b451-5fdd-b8f0-e5d71c96420b
+		summarizeBy: none
+		sourceColumn: 開工日
+
+	column 完工日
+		dataType: dateTime
+		formatString: yyyy/mm/dd
+		lineageTag: 51e9a4ed-99db-5e13-b921-2360a7a206b7
+		summarizeBy: none
+		sourceColumn: 完工日
+
+	column 到期日
+		dataType: dateTime
+		formatString: yyyy/mm/dd
+		lineageTag: 663e1f6f-0a6a-57ac-8a58-5e0c9d496bd6
+		summarizeBy: none
+		sourceColumn: 到期日
+
+	column 報廢原因ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ca7d6feb-898e-583a-b5c8-36228fc56e33
+		summarizeBy: none
+		sourceColumn: 報廢原因ID
+
+	column 延遲天數
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b5d3129-5159-5460-b268-a24de1d350d0
+		summarizeBy: none
+		sourceColumn: 延遲天數
+
+	column 延遲區間
+		dataType: string
+		isHidden
+		lineageTag: 9f097bab-4e1d-59e4-82b4-e930d2c139fa
+		summarizeBy: none
+		sourceColumn: 延遲區間
+
+	column 途程類型
+		dataType: string
+		lineageTag: 42e35dd2-3204-5ea0-9cf7-1397996cf128
+		summarizeBy: none
+		sourceColumn: 途程類型
+
+	partition 工單 = m
+		mode: import
+		source =
+				let
+				    來源 = Csv.Document(File.Contents(DataFolder & "\fact_work_order.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    標頭 = Table.PromoteHeaders(來源, [PromoteAllScalars = true]),
+				    類型 = Table.TransformColumnTypes(標頭, {{"工單ID", Int64.Type}, {"產品ID", Int64.Type}, {"訂單數量", Int64.Type}, {"入庫數量", Int64.Type}, {"報廢數量", Int64.Type}, {"開工日", type date}, {"完工日", type date}, {"到期日", type date}, {"報廢原因ID", Int64.Type}, {"延遲天數", Int64.Type}, {"延遲區間", type text}, {"途程類型", type text}}, "en-US")
+				in
+				    類型
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "bike_daily",
+    "bike_history",
+    "part_daily",
+    "part_history",
+    "assembly",
+    "forming",
+    "finishing",
+    "wip",
+    "released",
+    "late",
+    "late_detail",
+    "scrap"
+  ],
+  "activePageName": "bike_daily"
+}

@@ -1,0 +1,239 @@
+產品ID,產品編號,產品名稱,類別,子類別
+3,BE-2349,BB Ball Bearing,自製零件,自製零件
+316,BL-2036,Blade,自製零件,自製零件
+324,CS-2812,Chain Stays,自製零件,自製零件
+327,DT-2377,Down Tube,自製零件,自製零件
+328,EC-M092,Mountain End Caps,自製零件,自製零件
+329,EC-R098,Road End Caps,自製零件,自製零件
+330,EC-T209,Touring End Caps,自製零件,自製零件
+331,FE-3760,Fork End,自製零件,自製零件
+350,FC-3654,Fork Crown,自製零件,自製零件
+398,HT-2981,Handlebar Tube,自製零件,自製零件
+399,HT-8019,Head Tube,自製零件,自製零件
+400,HU-6280,LL Hub,自製零件,自製零件
+401,HU-8998,HL Hub,自製零件,自製零件
+514,SA-M198,LL Mountain Seat Assembly,自製零件,自製零件
+515,SA-M237,ML Mountain Seat Assembly,自製零件,自製零件
+516,SA-M687,HL Mountain Seat Assembly,自製零件,自製零件
+517,SA-R127,LL Road Seat Assembly,自製零件,自製零件
+518,SA-R430,ML Road Seat Assembly,自製零件,自製零件
+519,SA-R522,HL Road Seat Assembly,自製零件,自製零件
+520,SA-T467,LL Touring Seat Assembly,自製零件,自製零件
+521,SA-T612,ML Touring Seat Assembly,自製零件,自製零件
+522,SA-T872,HL Touring Seat Assembly,自製零件,自製零件
+529,SM-9087,Stem,自製零件,自製零件
+531,SR-2098,Steerer,自製零件,自製零件
+532,SS-2985,Seat Stays,自製零件,自製零件
+533,ST-9828,Seat Tube,自製零件,自製零件
+534,TO-2301,Top Tube,自製零件,自製零件
+680,FR-R92B-58,"HL Road Frame - Black, 58",零組件,公路車架
+706,FR-R92R-58,"HL Road Frame - Red, 58",零組件,公路車架
+717,FR-R92R-62,"HL Road Frame - Red, 62",零組件,公路車架
+718,FR-R92R-44,"HL Road Frame - Red, 44",零組件,公路車架
+719,FR-R92R-48,"HL Road Frame - Red, 48",零組件,公路車架
+720,FR-R92R-52,"HL Road Frame - Red, 52",零組件,公路車架
+721,FR-R92R-56,"HL Road Frame - Red, 56",零組件,公路車架
+722,FR-R38B-58,"LL Road Frame - Black, 58",零組件,公路車架
+723,FR-R38B-60,"LL Road Frame - Black, 60",零組件,公路車架
+724,FR-R38B-62,"LL Road Frame - Black, 62",零組件,公路車架
+725,FR-R38R-44,"LL Road Frame - Red, 44",零組件,公路車架
+726,FR-R38R-48,"LL Road Frame - Red, 48",零組件,公路車架
+727,FR-R38R-52,"LL Road Frame - Red, 52",零組件,公路車架
+728,FR-R38R-58,"LL Road Frame - Red, 58",零組件,公路車架
+729,FR-R38R-60,"LL Road Frame - Red, 60",零組件,公路車架
+730,FR-R38R-62,"LL Road Frame - Red, 62",零組件,公路車架
+731,FR-R72R-44,"ML Road Frame - Red, 44",零組件,公路車架
+732,FR-R72R-48,"ML Road Frame - Red, 48",零組件,公路車架
+733,FR-R72R-52,"ML Road Frame - Red, 52",零組件,公路車架
+734,FR-R72R-58,"ML Road Frame - Red, 58",零組件,公路車架
+735,FR-R72R-60,"ML Road Frame - Red, 60",零組件,公路車架
+736,FR-R38B-44,"LL Road Frame - Black, 44",零組件,公路車架
+737,FR-R38B-48,"LL Road Frame - Black, 48",零組件,公路車架
+738,FR-R38B-52,"LL Road Frame - Black, 52",零組件,公路車架
+739,FR-M94S-42,"HL Mountain Frame - Silver, 42",零組件,登山車架
+740,FR-M94S-44,"HL Mountain Frame - Silver, 44",零組件,登山車架
+741,FR-M94S-52,"HL Mountain Frame - Silver, 48",零組件,登山車架
+742,FR-M94S-46,"HL Mountain Frame - Silver, 46",零組件,登山車架
+743,FR-M94B-42,"HL Mountain Frame - Black, 42",零組件,登山車架
+744,FR-M94B-44,"HL Mountain Frame - Black, 44",零組件,登山車架
+745,FR-M94B-48,"HL Mountain Frame - Black, 48",零組件,登山車架
+746,FR-M94B-46,"HL Mountain Frame - Black, 46",零組件,登山車架
+747,FR-M94B-38,"HL Mountain Frame - Black, 38",零組件,登山車架
+748,FR-M94S-38,"HL Mountain Frame - Silver, 38",零組件,登山車架
+749,BK-R93R-62,"Road-150 Red, 62",自行車,公路車
+750,BK-R93R-44,"Road-150 Red, 44",自行車,公路車
+751,BK-R93R-48,"Road-150 Red, 48",自行車,公路車
+752,BK-R93R-52,"Road-150 Red, 52",自行車,公路車
+753,BK-R93R-56,"Road-150 Red, 56",自行車,公路車
+754,BK-R68R-58,"Road-450 Red, 58",自行車,公路車
+755,BK-R68R-60,"Road-450 Red, 60",自行車,公路車
+756,BK-R68R-44,"Road-450 Red, 44",自行車,公路車
+757,BK-R68R-48,"Road-450 Red, 48",自行車,公路車
+758,BK-R68R-52,"Road-450 Red, 52",自行車,公路車
+759,BK-R50R-58,"Road-650 Red, 58",自行車,公路車
+760,BK-R50R-60,"Road-650 Red, 60",自行車,公路車
+761,BK-R50R-62,"Road-650 Red, 62",自行車,公路車
+762,BK-R50R-44,"Road-650 Red, 44",自行車,公路車
+763,BK-R50R-48,"Road-650 Red, 48",自行車,公路車
+764,BK-R50R-52,"Road-650 Red, 52",自行車,公路車
+765,BK-R50B-58,"Road-650 Black, 58",自行車,公路車
+766,BK-R50B-60,"Road-650 Black, 60",自行車,公路車
+767,BK-R50B-62,"Road-650 Black, 62",自行車,公路車
+768,BK-R50B-44,"Road-650 Black, 44",自行車,公路車
+769,BK-R50B-48,"Road-650 Black, 48",自行車,公路車
+770,BK-R50B-52,"Road-650 Black, 52",自行車,公路車
+771,BK-M82S-38,"Mountain-100 Silver, 38",自行車,登山車
+772,BK-M82S-42,"Mountain-100 Silver, 42",自行車,登山車
+773,BK-M82S-44,"Mountain-100 Silver, 44",自行車,登山車
+774,BK-M82S-48,"Mountain-100 Silver, 48",自行車,登山車
+775,BK-M82B-38,"Mountain-100 Black, 38",自行車,登山車
+776,BK-M82B-42,"Mountain-100 Black, 42",自行車,登山車
+777,BK-M82B-44,"Mountain-100 Black, 44",自行車,登山車
+778,BK-M82B-48,"Mountain-100 Black, 48",自行車,登山車
+779,BK-M68S-38,"Mountain-200 Silver, 38",自行車,登山車
+780,BK-M68S-42,"Mountain-200 Silver, 42",自行車,登山車
+781,BK-M68S-46,"Mountain-200 Silver, 46",自行車,登山車
+782,BK-M68B-38,"Mountain-200 Black, 38",自行車,登山車
+783,BK-M68B-42,"Mountain-200 Black, 42",自行車,登山車
+784,BK-M68B-46,"Mountain-200 Black, 46",自行車,登山車
+785,BK-M47B-38,"Mountain-300 Black, 38",自行車,登山車
+786,BK-M47B-40,"Mountain-300 Black, 40",自行車,登山車
+787,BK-M47B-44,"Mountain-300 Black, 44",自行車,登山車
+788,BK-M47B-48,"Mountain-300 Black, 48",自行車,登山車
+789,BK-R89R-44,"Road-250 Red, 44",自行車,公路車
+790,BK-R89R-48,"Road-250 Red, 48",自行車,公路車
+791,BK-R89R-52,"Road-250 Red, 52",自行車,公路車
+792,BK-R89R-58,"Road-250 Red, 58",自行車,公路車
+793,BK-R89B-44,"Road-250 Black, 44",自行車,公路車
+794,BK-R89B-48,"Road-250 Black, 48",自行車,公路車
+795,BK-R89B-52,"Road-250 Black, 52",自行車,公路車
+796,BK-R89B-58,"Road-250 Black, 58",自行車,公路車
+797,BK-R64Y-38,"Road-550-W Yellow, 38",自行車,公路車
+798,BK-R64Y-40,"Road-550-W Yellow, 40",自行車,公路車
+799,BK-R64Y-42,"Road-550-W Yellow, 42",自行車,公路車
+800,BK-R64Y-44,"Road-550-W Yellow, 44",自行車,公路車
+801,BK-R64Y-48,"Road-550-W Yellow, 48",自行車,公路車
+802,FK-1639,LL Fork,零組件,前叉
+803,FK-5136,ML Fork,零組件,前叉
+804,FK-9939,HL Fork,零組件,前叉
+805,HS-0296,LL Headset,零組件,車頭碗組
+806,HS-2451,ML Headset,零組件,車頭碗組
+807,HS-3479,HL Headset,零組件,車頭碗組
+808,HB-M243,LL Mountain Handlebars,零組件,車把
+809,HB-M763,ML Mountain Handlebars,零組件,車把
+810,HB-M918,HL Mountain Handlebars,零組件,車把
+811,HB-R504,LL Road Handlebars,零組件,車把
+812,HB-R720,ML Road Handlebars,零組件,車把
+813,HB-R956,HL Road Handlebars,零組件,車把
+814,FR-M63B-38,"ML Mountain Frame - Black, 38",零組件,登山車架
+815,FW-M423,LL Mountain Front Wheel,零組件,輪組
+816,FW-M762,ML Mountain Front Wheel,零組件,輪組
+817,FW-M928,HL Mountain Front Wheel,零組件,輪組
+818,FW-R623,LL Road Front Wheel,零組件,輪組
+819,FW-R762,ML Road Front Wheel,零組件,輪組
+820,FW-R820,HL Road Front Wheel,零組件,輪組
+821,FW-T905,Touring Front Wheel,零組件,輪組
+822,FR-R72Y-38,"ML Road Frame-W - Yellow, 38",零組件,公路車架
+823,RW-M423,LL Mountain Rear Wheel,零組件,輪組
+824,RW-M762,ML Mountain Rear Wheel,零組件,輪組
+825,RW-M928,HL Mountain Rear Wheel,零組件,輪組
+826,RW-R623,LL Road Rear Wheel,零組件,輪組
+827,RW-R762,ML Road Rear Wheel,零組件,輪組
+828,RW-R820,HL Road Rear Wheel,零組件,輪組
+829,RW-T905,Touring Rear Wheel,零組件,輪組
+830,FR-M63B-40,"ML Mountain Frame - Black, 40",零組件,登山車架
+831,FR-M63B-44,"ML Mountain Frame - Black, 44",零組件,登山車架
+832,FR-M63B-48,"ML Mountain Frame - Black, 48",零組件,登山車架
+833,FR-R72Y-40,"ML Road Frame-W - Yellow, 40",零組件,公路車架
+834,FR-R72Y-42,"ML Road Frame-W - Yellow, 42",零組件,公路車架
+835,FR-R72Y-44,"ML Road Frame-W - Yellow, 44",零組件,公路車架
+836,FR-R72Y-48,"ML Road Frame-W - Yellow, 48",零組件,公路車架
+838,FR-R92B-44,"HL Road Frame - Black, 44",零組件,公路車架
+839,FR-R92B-48,"HL Road Frame - Black, 48",零組件,公路車架
+840,FR-R92B-52,"HL Road Frame - Black, 52",零組件,公路車架
+885,FR-T98Y-60,"HL Touring Frame - Yellow, 60",零組件,旅行車架
+886,FR-T67Y-62,"LL Touring Frame - Yellow, 62",零組件,旅行車架
+887,FR-T98Y-46,"HL Touring Frame - Yellow, 46",零組件,旅行車架
+888,FR-T98Y-50,"HL Touring Frame - Yellow, 50",零組件,旅行車架
+889,FR-T98Y-54,"HL Touring Frame - Yellow, 54",零組件,旅行車架
+890,FR-T98U-46,"HL Touring Frame - Blue, 46",零組件,旅行車架
+891,FR-T98U-50,"HL Touring Frame - Blue, 50",零組件,旅行車架
+892,FR-T98U-54,"HL Touring Frame - Blue, 54",零組件,旅行車架
+893,FR-T98U-60,"HL Touring Frame - Blue, 60",零組件,旅行車架
+894,RD-2308,Rear Derailleur,零組件,變速器
+895,FR-T67U-50,"LL Touring Frame - Blue, 50",零組件,旅行車架
+896,FR-T67U-54,"LL Touring Frame - Blue, 54",零組件,旅行車架
+897,FR-T67U-58,"LL Touring Frame - Blue, 58",零組件,旅行車架
+898,FR-T67U-62,"LL Touring Frame - Blue, 62",零組件,旅行車架
+899,FR-T67Y-44,"LL Touring Frame - Yellow, 44",零組件,旅行車架
+900,FR-T67Y-50,"LL Touring Frame - Yellow, 50",零組件,旅行車架
+901,FR-T67Y-54,"LL Touring Frame - Yellow, 54",零組件,旅行車架
+902,FR-T67Y-58,"LL Touring Frame - Yellow, 58",零組件,旅行車架
+903,FR-T67U-44,"LL Touring Frame - Blue, 44",零組件,旅行車架
+904,FR-M63S-40,"ML Mountain Frame-W - Silver, 40",零組件,登山車架
+905,FR-M63S-42,"ML Mountain Frame-W - Silver, 42",零組件,登山車架
+906,FR-M63S-46,"ML Mountain Frame-W - Silver, 46",零組件,登山車架
+917,FR-M21S-42,"LL Mountain Frame - Silver, 42",零組件,登山車架
+918,FR-M21S-44,"LL Mountain Frame - Silver, 44",零組件,登山車架
+919,FR-M21S-48,"LL Mountain Frame - Silver, 48",零組件,登山車架
+920,FR-M21S-52,"LL Mountain Frame - Silver, 52",零組件,登山車架
+924,FR-M21B-42,"LL Mountain Frame - Black, 42",零組件,登山車架
+925,FR-M21B-44,"LL Mountain Frame - Black, 44",零組件,登山車架
+926,FR-M21B-48,"LL Mountain Frame - Black, 48",零組件,登山車架
+927,FR-M21B-52,"LL Mountain Frame - Black, 52",零組件,登山車架
+942,FR-M63S-38,"ML Mountain Frame-W - Silver, 38",零組件,登山車架
+943,FR-M21B-40,"LL Mountain Frame - Black, 40",零組件,登山車架
+944,FR-M21S-40,"LL Mountain Frame - Silver, 40",零組件,登山車架
+945,FD-2342,Front Derailleur,零組件,變速器
+946,HB-T721,LL Touring Handlebars,零組件,車把
+947,HB-T928,HL Touring Handlebars,零組件,車把
+949,CS-4759,LL Crankset,零組件,曲柄組
+950,CS-6583,ML Crankset,零組件,曲柄組
+951,CS-9183,HL Crankset,零組件,曲柄組
+953,BK-T44U-60,"Touring-2000 Blue, 60",自行車,旅行車
+954,BK-T79Y-46,"Touring-1000 Yellow, 46",自行車,旅行車
+955,BK-T79Y-50,"Touring-1000 Yellow, 50",自行車,旅行車
+956,BK-T79Y-54,"Touring-1000 Yellow, 54",自行車,旅行車
+957,BK-T79Y-60,"Touring-1000 Yellow, 60",自行車,旅行車
+958,BK-T18U-54,"Touring-3000 Blue, 54",自行車,旅行車
+959,BK-T18U-58,"Touring-3000 Blue, 58",自行車,旅行車
+960,BK-T18U-62,"Touring-3000 Blue, 62",自行車,旅行車
+961,BK-T18Y-44,"Touring-3000 Yellow, 44",自行車,旅行車
+962,BK-T18Y-50,"Touring-3000 Yellow, 50",自行車,旅行車
+963,BK-T18Y-54,"Touring-3000 Yellow, 54",自行車,旅行車
+964,BK-T18Y-58,"Touring-3000 Yellow, 58",自行車,旅行車
+965,BK-T18Y-62,"Touring-3000 Yellow, 62",自行車,旅行車
+966,BK-T79U-46,"Touring-1000 Blue, 46",自行車,旅行車
+967,BK-T79U-50,"Touring-1000 Blue, 50",自行車,旅行車
+968,BK-T79U-54,"Touring-1000 Blue, 54",自行車,旅行車
+969,BK-T79U-60,"Touring-1000 Blue, 60",自行車,旅行車
+970,BK-T44U-46,"Touring-2000 Blue, 46",自行車,旅行車
+971,BK-T44U-50,"Touring-2000 Blue, 50",自行車,旅行車
+972,BK-T44U-54,"Touring-2000 Blue, 54",自行車,旅行車
+973,BK-R79Y-40,"Road-350-W Yellow, 40",自行車,公路車
+974,BK-R79Y-42,"Road-350-W Yellow, 42",自行車,公路車
+975,BK-R79Y-44,"Road-350-W Yellow, 44",自行車,公路車
+976,BK-R79Y-48,"Road-350-W Yellow, 48",自行車,公路車
+977,BK-R19B-58,"Road-750 Black, 58",自行車,公路車
+978,BK-T18U-44,"Touring-3000 Blue, 44",自行車,旅行車
+979,BK-T18U-50,"Touring-3000 Blue, 50",自行車,旅行車
+980,BK-M38S-38,"Mountain-400-W Silver, 38",自行車,登山車
+981,BK-M38S-40,"Mountain-400-W Silver, 40",自行車,登山車
+982,BK-M38S-42,"Mountain-400-W Silver, 42",自行車,登山車
+983,BK-M38S-46,"Mountain-400-W Silver, 46",自行車,登山車
+984,BK-M18S-40,"Mountain-500 Silver, 40",自行車,登山車
+985,BK-M18S-42,"Mountain-500 Silver, 42",自行車,登山車
+986,BK-M18S-44,"Mountain-500 Silver, 44",自行車,登山車
+987,BK-M18S-48,"Mountain-500 Silver, 48",自行車,登山車
+988,BK-M18S-52,"Mountain-500 Silver, 52",自行車,登山車
+989,BK-M18B-40,"Mountain-500 Black, 40",自行車,登山車
+990,BK-M18B-42,"Mountain-500 Black, 42",自行車,登山車
+991,BK-M18B-44,"Mountain-500 Black, 44",自行車,登山車
+992,BK-M18B-48,"Mountain-500 Black, 48",自行車,登山車
+993,BK-M18B-52,"Mountain-500 Black, 52",自行車,登山車
+994,BB-7421,LL Bottom Bracket,零組件,五通
+995,BB-8107,ML Bottom Bracket,零組件,五通
+996,BB-9108,HL Bottom Bracket,零組件,五通
+997,BK-R19B-44,"Road-750 Black, 44",自行車,公路車
+998,BK-R19B-48,"Road-750 Black, 48",自行車,公路車
+999,BK-R19B-52,"Road-750 Black, 52",自行車,公路車
