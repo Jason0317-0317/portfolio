@@ -1,3 +1,5 @@
+[English](README.en.md) | 中文
+
 # 作品集
 
 ## [製造業生產績效儀表板](manufacturing-dashboard/)
