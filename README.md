@@ -2,6 +2,9 @@
 
 # 作品集
 
+- [製造業生產績效儀表板](#製造業生產績效儀表板)
+- [台積電財務分析儀表板](#台積電財務分析儀表板)
+
 ## [製造業生產績效儀表板](manufacturing-dashboard/)
 
 Power BI｜DAX｜Power Query｜Python
@@ -46,3 +49,18 @@ Power BI｜DAX｜Power Query｜Python
 <td colspan="2" align="center"><a href="manufacturing-dashboard/docs/images/released.png"><img src="manufacturing-dashboard/docs/images/released.png" alt="投產工單彙總表"></a><br>投產工單彙總表</td>
 </tr>
 </table>
+
+## [台積電財務分析儀表板](https://github.com/Jason0317-0317/tsmc-financial-dashboard)
+
+Power BI｜DAX｜Power Query｜FinMind API
+
+[![台積電月營收檢視](https://raw.githubusercontent.com/Jason0317-0317/tsmc-financial-dashboard/main/images/01-monthly-revenue.jpg)](https://github.com/Jason0317-0317/tsmc-financial-dashboard)
+
+以 FinMind API 的公開資料建立單頁式財務儀表板，用左側導覽切換 9 個檢視，涵蓋月營收、股價評價、季度財報與年度表現。
+
+- 以 Power Query 串接 7 個資料集，並把現金流量表的年初累計數換算成單季數字
+- 建立 70 個 DAX 量值，涵蓋營收、獲利、評價、現金流量與股利
+- 發現 2025 年營收成長 31.6%，EPS 成長 46.4%，獲利成長快於營收
+- 每股現金股利從 2019 年的 9.5 元增加到 2025 年的 22 元，盈餘配發率則從 71.3% 降到 33.2%
+
+[專案說明與全部截圖](https://github.com/Jason0317-0317/tsmc-financial-dashboard/blob/main/README.md)
