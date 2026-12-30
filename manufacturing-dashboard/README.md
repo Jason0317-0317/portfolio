@@ -104,3 +104,5 @@ docs/       量值說明、對帳表、圖片
 ## 資料來源
 
 [AdventureWorks](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/adventure-works)，Microsoft Corporation，MIT 授權（見 [`data/raw/LICENSE-AdventureWorks.txt`](data/raw/LICENSE-AdventureWorks.txt)）。產品類別、工作站與報廢原因的中文名稱為本專案自行翻譯。
+
+開發過程使用 AI 輔助。

@@ -104,3 +104,5 @@ docs/       Measure reference, reconciliation table and images
 ## Data source
 
 [AdventureWorks](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/adventure-works), Microsoft Corporation, MIT License (see [`data/raw/LICENSE-AdventureWorks.txt`](data/raw/LICENSE-AdventureWorks.txt)). The Chinese names for product categories, workstations and scrap reasons were translated for this project.
+
+This project was developed with AI assistance.
